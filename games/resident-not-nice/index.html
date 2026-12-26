@@ -19,6 +19,7 @@
 }
 </script>
 <!-- speed: made by speed/tune.mjs, do not edit by hand -->
+<link rel="modulepreload" href="./vendor/three.webgpu.js">
 <link rel="modulepreload" href="./audio.js">
 <link rel="modulepreload" href="./textures.js">
 <link rel="modulepreload" href="./fx.js">
@@ -29,6 +30,7 @@
 <link rel="modulepreload" href="./dress_tex.js">
 <link rel="modulepreload" href="./dress_things.js">
 <link rel="modulepreload" href="./vendor/three.core.js">
+<link rel="preload" as="style" href="./style.css">
 <script>/* keeps downloaded files for the next visit, see speed-sw.js */if(/\.github\.io$/.test(location.hostname)&&'serviceWorker'in navigator)addEventListener('load',function(){setTimeout(function(){navigator.serviceWorker.register('../speed-sw.js',{scope:'./'}).then(function(){return navigator.serviceWorker.ready}).then(function(r){setTimeout(function(){r.active&&r.active.postMessage({keep:performance.getEntriesByType('resource').map(function(e){return e.name})})},4000)}).catch(function(){})},2500)})</script>
 <!-- /speed -->
 </head>

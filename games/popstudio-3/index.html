@@ -16,6 +16,7 @@
 { "imports": { "three": "./vendor/three/three.module.min.js", "three/addons/": "./vendor/three/addons/" } }
 </script>
 <!-- speed: made by speed/tune.mjs, do not edit by hand -->
+<link rel="modulepreload" href="./vendor/three/three.module.min.js">
 <link rel="modulepreload" href="./js/art.js">
 <link rel="modulepreload" href="./js/audio.js">
 <link rel="modulepreload" href="./js/book3d.js">
@@ -34,11 +35,16 @@
 <link rel="modulepreload" href="./vendor/three/addons/postprocessing/Pass.js">
 <link rel="modulepreload" href="./vendor/three/addons/shaders/BokehShader.js">
 <link rel="modulepreload" href="./vendor/three/addons/shaders/OutputShader.js">
+<link rel="preload" as="style" href="./fonts/fonts.css">
+<link rel="preload" as="style" href="./css/app.css">
+<link rel="preload" as="style" href="./css/skin.css">
+<link rel="preload" as="script" href="../shared/leave.js">
+<link rel="preload" as="script" href="../shared/needs3d.js">
 <link rel="preload" as="font" type="font/woff2" href="./fonts/abril-fatface-latin-400-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="./fonts/alegreya-latin-400-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="./fonts/alegreya-latin-500-normal.woff2" crossorigin>
-<link rel="prefetch" href="./data/books.json">
-<link rel="prefetch" href="./data/art.json">
+<link rel="prefetch" href="./data/books.json" fetchpriority="high">
+<link rel="prefetch" href="./data/art.json" fetchpriority="high">
 <script>/* keeps downloaded files for the next visit, see speed-sw.js */if(/\.github\.io$/.test(location.hostname)&&'serviceWorker'in navigator)addEventListener('load',function(){setTimeout(function(){navigator.serviceWorker.register('../speed-sw.js',{scope:'./'}).then(function(){return navigator.serviceWorker.ready}).then(function(r){setTimeout(function(){r.active&&r.active.postMessage({keep:performance.getEntriesByType('resource').map(function(e){return e.name})})},4000)}).catch(function(){})},2500)})</script>
 <!-- /speed -->
 </head>

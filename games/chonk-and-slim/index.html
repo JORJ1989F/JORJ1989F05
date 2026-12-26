@@ -2,7 +2,6 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
-
 <!-- Produced by Jack Orville Rose Jr -->
 <meta name="author" content="Produced by Jack Orville Rose Jr">
 <title>Chonk and Slim vs. the Baddies</title>
@@ -12,6 +11,7 @@
 <link rel="stylesheet" href="style.css">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 <!-- speed: made by speed/tune.mjs, do not edit by hand -->
+<link rel="modulepreload" href="./vendor/three.module.min.js">
 <link rel="modulepreload" href="./js/game.js">
 <link rel="modulepreload" href="./js/ui.js">
 <link rel="modulepreload" href="./js/sound.js">
@@ -27,6 +27,7 @@
 <link rel="modulepreload" href="./js/fx.js">
 <link rel="modulepreload" href="./js/post.js">
 <link rel="modulepreload" href="./js/sculpt.js">
+<link rel="preload" as="style" href="./style.css">
 <link rel="preload" as="font" type="font/woff2" href="./fonts/titan-one-latin-400-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="./fonts/grandstander-latin-600-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="./fonts/grandstander-latin-800-normal.woff2" crossorigin>

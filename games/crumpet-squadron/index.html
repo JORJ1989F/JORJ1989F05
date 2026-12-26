@@ -7,6 +7,7 @@
 <script src="../shared/leave.js"></script><script src="../shared/needs3d.js"></script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 <!-- speed: made by speed/tune.mjs, do not edit by hand -->
+<link rel="modulepreload" href="./vendor/three.module.min.js">
 <link rel="modulepreload" href="./js/data.js">
 <link rel="modulepreload" href="./js/sim.js">
 <link rel="modulepreload" href="./js/land.js">
@@ -25,18 +26,21 @@
 <link rel="modulepreload" href="./js/gfx/world2.js">
 <link rel="modulepreload" href="./js/gfx/life.js">
 <link rel="modulepreload" href="./js/gfx/fx.js">
+<link rel="preload" as="style" href="./css/game.css">
+<link rel="preload" as="script" href="../shared/leave.js">
+<link rel="preload" as="script" href="../shared/needs3d.js">
 <link rel="preload" as="font" type="font/woff2" href="./fonts/shrikhand.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="./fonts/bitter-400.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="./fonts/league-gothic.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="./fonts/special-elite.woff2" crossorigin>
-<link rel="preload" as="image" href="./tex/grass_c.webp" crossorigin fetchpriority="low">
-<link rel="preload" as="image" href="./tex/dirt_c.webp" crossorigin fetchpriority="low">
-<link rel="preload" as="image" href="./tex/mossrock_c.webp" crossorigin fetchpriority="low">
-<link rel="preload" as="image" href="./tex/field_c.webp" crossorigin fetchpriority="low">
-<link rel="preload" as="image" href="./tex/grass_n.webp" crossorigin fetchpriority="low">
-<link rel="preload" as="image" href="./tex/dirt_n.webp" crossorigin fetchpriority="low">
-<link rel="preload" as="image" href="./tex/mossrock_n.webp" crossorigin fetchpriority="low">
-<link rel="preload" as="image" href="./tex/field_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/grass_c.webp" crossorigin fetchpriority="high">
+<link rel="preload" as="image" href="./tex/dirt_c.webp" crossorigin fetchpriority="high">
+<link rel="preload" as="image" href="./tex/mossrock_c.webp" crossorigin fetchpriority="high">
+<link rel="preload" as="image" href="./tex/field_c.webp" crossorigin fetchpriority="high">
+<link rel="preload" as="image" href="./tex/grass_n.webp" crossorigin fetchpriority="high">
+<link rel="preload" as="image" href="./tex/dirt_n.webp" crossorigin fetchpriority="high">
+<link rel="preload" as="image" href="./tex/mossrock_n.webp" crossorigin fetchpriority="high">
+<link rel="preload" as="image" href="./tex/field_n.webp" crossorigin fetchpriority="high">
 <link rel="preload" as="image" href="./tex/planks_c.webp" crossorigin fetchpriority="low">
 <link rel="preload" as="image" href="./tex/planks_n.webp" crossorigin fetchpriority="low">
 <link rel="preload" as="image" href="./tex/mud_c.webp" crossorigin fetchpriority="low">
