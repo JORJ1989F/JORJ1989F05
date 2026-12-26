@@ -15,19 +15,19 @@ This repo holds 28 games and apps, about 851 MB in all.
 | Crumpet Squadron | `games/crumpet-squadron/` |  |
 | Dead Mile | `games/dead-mile/` |  |
 | DoingTime | `games/doing-time/` |  |
-| DoingTime 4K | `games/doing-time-4k/` |  |
+| DoingTime Remastered | `games/doing-time-4k/` |  |
 | Gatepost 83 | `games/gatepost-83/` |  |
 | Glimmer Tide | `games/glimmer-tide/` |  |
 | Guitar Practice Suite | `games/guitar-practice/` |  |
 | Headcam Simulators | `games/headcam-simulators/` |  |
 | Inkbound | `games/inkbound/` |  |
-| Inkbound 4K | `games/inkbound-4k/` |  |
+| Inkbound Remastered | `games/inkbound-4k/` |  |
 | Last Ferry Signal | `games/last-ferry-signal/` |  |
 | LockDown | `games/lockdown/` |  |
-| LockDown 4K | `games/lockdown-4k/` |  |
+| LockDown Remastered | `games/lockdown-4k/` |  |
 | Musician Training Center | `games/training-center/` |  |
 | Night and Day | `games/night-and-day/` |  |
-| Night and Day 4K | `games/night-and-day-4k/` |  |
+| Night and Day Remastered | `games/night-and-day-4k/` |  |
 | Polyglot | `games/polyglot/` |  |
 | PopStudio03 | `games/popstudio-3/` |  |
 | Resident Not Nice | `games/resident-not-nice/` |  |
