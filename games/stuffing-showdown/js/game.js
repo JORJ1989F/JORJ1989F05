@@ -3034,7 +3034,7 @@ class SplashScene extends Scene {
 
 // ---------------- TITLE ----------------
 class TitleScene extends Scene {
-  constructor() { super(); this.taps = 0; this.puppets = shuffle(CHARS.filter(c => !c.locked || G.save.data.sock)).slice(0, 12).map((c, i) => { const p = new Plushie(c, { pal: 0, x: 80 + i * 95, y: rr(600, 690) }); p.tx = p.x; p.ty = p.y; return p; }); this.build(); }
+  constructor() { super(); this.taps = 0; this.puppets = shuffle(CHARS.filter(c => !c.locked || window.GK_ALL || G.save.data.sock)).slice(0, 12).map((c, i) => { const p = new Plushie(c, { pal: 0, x: 80 + i * 95, y: rr(600, 690) }); p.tx = p.x; p.ty = p.y; return p; }); this.build(); }
   enter() { G.audio.play('menu'); if (window.SS3D && window.SS3D.failed && !G.told3 && G.save.data.settings.graphics !== 'classic') { G.told3 = true; G.toast('No 3D in this browser', 'Showing Classic Cartoon'); } }
   build() {
     const S = G.save.data, items = [];
@@ -3107,17 +3107,17 @@ class LobbyScene extends Scene {
     for (let i = 0; i < n; i++) {
       if (prev && prev[i]) { this.slots.push({ ...prev[i], ready: false }); continue; }
       if (mode === 'story' && i > 0) { this.slots.push({ empty: true, team: 0 }); continue; }
-      this.slots.push({ human: i === 0, source: null, char: i === 0 ? (charDef(S.lastChar).locked && !S.sock ? 'bear' : S.lastChar) : this.randChar(), pal: i === 0 ? 0 : (R() * 4) | 0, hat: 'none', ready: false, team: i < 2 ? 0 : 1, diff: S.settings.diff });
+      this.slots.push({ human: i === 0, source: null, char: i === 0 ? (charDef(S.lastChar).locked && !window.GK_ALL && !S.sock ? 'bear' : S.lastChar) : this.randChar(), pal: i === 0 ? 0 : (R() * 4) | 0, hat: 'none', ready: false, team: i < 2 ? 0 : 1, diff: S.settings.diff });
     }
     this.slots[0].human = true; this.slots[0].empty = false; this.slots[0].source = G.p1Source(this.maxH > 1);
     if (mode === 'daily') { const rng = new RNG(dateKey()); for (let i = 1; i < n; i++) { this.slots[i].char = rng.pick(CHARS.filter(c => !c.locked)).key; this.slots[i].pal = rng.int(0, 3); } this.dailyMods = G.dailyMods(); }
     this.puppets = []; this.startT = -1; this.refreshAll();
   }
-  randChar() { return pick(CHARS.filter(c => !c.locked || G.save.data.sock)).key; }
+  randChar() { return pick(CHARS.filter(c => !c.locked || window.GK_ALL || G.save.data.sock)).key; }
   enter() { G.audio.play('menu'); }
   refreshAll() { this.slots.forEach((s, i) => this.refresh(i)); }
   refresh(i) { const s = this.slots[i]; if (!s || s.empty) { this.puppets[i] = null; return; } const p = new Plushie(charDef(s.char), { pal: s.pal, hat: s.hat }); p.ang = 0; p.face = 1; this.puppets[i] = p; }
-  chars() { return CHARS.filter(c => this.gallery || !c.locked || G.save.data.sock); }
+  chars() { return CHARS.filter(c => this.gallery || !c.locked || window.GK_ALL || G.save.data.sock); }
   humans() { return this.slots.filter(s => s && s.human).length; }
   assignedPads() { const set = new Set(); for (const s of this.slots) if (s.human && s.source && s.source.type === 'pad') set.add(s.source.pad); return set; }
   join(source) { if (this.humans() >= this.maxH) return; const i = this.slots.findIndex((s, k) => k > 0 && (!s.human || s.empty)); if (i < 0) return; const s = this.slots[i]; s.human = true; s.empty = false; s.source = source; s.ready = false; s.char = s.char || this.randChar(); s.pal = s.pal || 0; s.hat = 'none'; s.team = s.team ?? (i < 2 ? 0 : 1); this.refresh(i); G.audio.sfx('chime'); G.toast('Player ' + (i + 1) + ' joined!', source.type === 'pad' ? 'Controller ' + (source.pad + 1) : 'Keyboard (arrows + K)'); }
@@ -3132,7 +3132,7 @@ class LobbyScene extends Scene {
   }
   setReady(i) {
     const s = this.slots[i]; if (this.gallery) { const p = this.puppets[0]; p.anim.pose = 'victory'; p.anim.poseT = 0; this.poseT = 1.6; G.audio.sfx('squeak'); G.audio.voice(4, 1.2); return; }
-    if (charDef(s.char).locked && !G.save.data.sock) { G.toast('Locked!', 'Win 10 matches to unlock'); return; }
+    if (charDef(s.char).locked && !window.GK_ALL && !G.save.data.sock) { G.toast('Locked!', 'Win 10 matches to unlock'); return; }
     s.ready = true; const p = this.puppets[i]; if (p) { p.anim.pose = 'victory'; p.anim.poseT = 0; } G.audio.sfx('ding'); G.audio.voice(3, 1.3);
     if (this.slots.every(q => !q.human || q.ready)) this.startT = .45;
   }
@@ -3187,7 +3187,7 @@ class LobbyScene extends Scene {
   drawSlot(ctx, s, i, x, y, w, h) {
     const col = s.human ? SLOT_COLORS[i] : '#6b7096';
     if (s.empty) { panel(ctx, x, y, w, h, { fill: '#262a48', r: 18 }); txt(ctx, 'PLAYER ' + (i + 1), x + w / 2, y + 160, { size: 22, col: '#8a8fb0' }); txt(ctx, 'Press (A) on a controller', x + w / 2, y + 210, { size: 16 }); txt(ctx, 'or K on the keyboard', x + w / 2, y + 236, { size: 16 }); txt(ctx, 'to join the co-op!', x + w / 2, y + 262, { size: 16 }); return; }
-    const d = charDef(s.char), locked = d.locked && !G.save.data.sock, p = this.puppets[i];
+    const d = charDef(s.char), locked = d.locked && !window.GK_ALL && !G.save.data.sock, p = this.puppets[i];
     panel(ctx, x, y, w, h, { fill: s.ready ? '#3d5a4a' : '#33395f', border: col, bw: 4, r: 18 });
     if (this.gallery) this.drawGallery(ctx, s, i, x, y, w, h, d, locked, p); else {
     const srcName = !s.human ? 'CPU (' + DIFFS[s.diff ?? 1].name + ')' : s.source.type === 'pad' ? 'CONTROLLER ' + (s.source.pad + 1) : s.source.map === 'p2' ? 'KEYBOARD (ARROWS)' : s.source.map === 'p1' ? 'KEYBOARD (WASD)' : G.input.last === 'touch' ? 'TOUCH' : G.input.last === 'pad' ? 'CONTROLLER' : 'KEYBOARD';
@@ -3258,7 +3258,7 @@ function lobbyDemo(p, dt) {
 // ---------------- STORY MAP ----------------
 class StoryMapScene extends Scene {
   constructor() {
-    super(); const S = G.save.data; const items = CHAPTERS.map((c, i) => ({ label: c.sub + ': ' + c.title, disabled: i > S.story.next, act: () => G.go(new LobbyScene('story', { chapter: i })), badge: i < S.story.next || S.story.done && i <= 4 ? '★' : '' }));
+    super(); const S = G.save.data; const items = CHAPTERS.map((c, i) => ({ label: c.sub + ': ' + c.title, disabled: !window.GK_ALL && i > S.story.next, act: () => G.go(new LobbyScene('story', { chapter: i })), badge: i < S.story.next || S.story.done && i <= 4 ? '★' : '' }));
     items.push({ label: 'Back', act: () => G.go(new TitleScene()) }); this.menu = new MenuList(items, { x: 60, y: 130, w: 520, h: 50, gap: 12, fs: 18, sel: Math.min(S.story.next, 4) });
   }
   enter() { G.audio.play('menu'); }
@@ -3533,7 +3533,7 @@ class HowToScene extends Scene {
   }
 }
 class CreditsScene extends Scene {
-  constructor(stinger) { super(); this.stinger = stinger; this.lines = ['STUFFING SHOWDOWN', 'Chaos in the Kitchen', '', 'Starring', ...CHARS.map(c => c.full), '', 'Villainy by', 'Baron von Bananas', 'and the Henchmonkeys', '', 'Bosses', ...Object.values(BOSSES).map(b => b.name), '', 'Every toy, every room and every squeak', 'made with code, felt and love', '', '3D graphics by three.js', 'Surfaces from Poly Haven and ambientCG', '', 'Produced by', 'Jack Orville Rose Jr', '', 'No humans were woken', 'during the making of this game', '', 'Thanks for playing!']; this.pups = CHARS.filter(c => !c.locked || G.save.data.sock).map(c => { const p = new Plushie(c, {}); p.anim.pose = 'victory'; return p; }); }
+  constructor(stinger) { super(); this.stinger = stinger; this.lines = ['STUFFING SHOWDOWN', 'Chaos in the Kitchen', '', 'Starring', ...CHARS.map(c => c.full), '', 'Villainy by', 'Baron von Bananas', 'and the Henchmonkeys', '', 'Bosses', ...Object.values(BOSSES).map(b => b.name), '', 'Every toy, every room and every squeak', 'made with code, felt and love', '', '3D graphics by three.js', 'Surfaces from Poly Haven and ambientCG', '', 'Produced by', 'Jack Orville Rose Jr', '', 'No humans were woken', 'during the making of this game', '', 'Thanks for playing!']; this.pups = CHARS.filter(c => !c.locked || window.GK_ALL || G.save.data.sock).map(c => { const p = new Plushie(c, {}); p.anim.pose = 'victory'; return p; }); }
   enter() { G.audio.play('results'); }
   done() { if (this.fin) return; this.fin = true; if (this.stinger) G.go(new CutsceneScene('stinger', charDef(G.save.data.lastChar), () => new TitleScene())); else G.go(new TitleScene()); }
   update(dt) { super.update(dt); const n = G.input.navFor(null); if (n.back || n.confirm || n.start) this.done(); if (this.t > this.lines.length * 1.1 + 6) this.done(); for (const p of this.pups) p.animate(dt); }

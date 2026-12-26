@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="en"><head><script src="../shared/pop.js"></script>
+<html lang="en"><head><script src="../shared/gamekit.js" data-game="hundred-nodes" data-move="arrows" data-btn="Jump:Space" data-look="bright:130,gamma:40"></script>
+<script src="../shared/pop.js"></script>
 <!-- Produced by Jack Orville Rose Jr --><script src="../shared/remote.js" data-dir="hundred-nodes" data-root="./" data-paths="videos/playthrough.mp4 videos/story-trailer.mp4"></script><meta charset="utf-8"><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
 <!-- speed: made by speed/tune.mjs, do not edit by hand -->
 <script>/* keeps downloaded files for the next visit, see speed-sw.js */if(/\.github\.io$/.test(location.hostname)&&'serviceWorker'in navigator)addEventListener('load',function(){setTimeout(function(){navigator.serviceWorker.register('../speed-sw.js',{scope:'./'}).then(function(){return navigator.serviceWorker.ready}).then(function(r){setTimeout(function(){r.active&&r.active.postMessage({keep:performance.getEntriesByType('resource').map(function(e){return e.name})})},4000)}).catch(function(){})},2500)})</script>
@@ -288,7 +289,7 @@ const Snd = (() => {
   return { wake, play, tone, noise, setMusic, get on() { return on; }, toggle() { on = !on; }, mt };
 })();
 // ── save ──
-const UNLOCK = new URLSearchParams(location.search).get('unlock') === '1';
+const UNLOCK = window.GK_ALL || new URLSearchParams(location.search).get('unlock') === '1';
 let SAVE = { cleared: {}, shards: [], seen: {}, sound: true, secrets: {}, medals: {}, lives: 3 };
 try { const s = localStorage.getItem('hundred-lanterns-save'); if (s) SAVE = Object.assign(SAVE, JSON.parse(s)); } catch (e) { }
 SAVE.binds = SAVE.binds || {}; if (SAVE.diff === undefined) SAVE.diff = 1;

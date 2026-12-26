@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><script src="../shared/pop.js"></script><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
+<meta charset="utf-8"><script src="../shared/gamekit.js" data-game="acceptable-losses" data-esc="1"></script>
+<script src="../shared/pop.js"></script><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
 <title>Acceptable Losses</title>
 <meta name="author" content="Produced by Jack Orville Rose Jr">
 <!-- Produced by Jack Orville Rose Jr -->
@@ -1607,7 +1608,7 @@ const FOE={gary:GARY.wave,linda:['I have noticed several violations. I am sendin
 const foeLine=()=>{const M=MI[S.m];speak(pick(FOE[M.who]),M.by||M.who,2)};
 /* progress lives in this browser: medals, research, veterans and designs */
 function camp(){try{return Object.assign({done:{},tech:{},vets:[],designs:null},JSON.parse(store.get('camp')||'{}'))}catch(e){return{done:{},tech:{},vets:[],designs:null}}}
-const unlocked=i=>i===0||!!camp().done[MISS[i-1].id];
+const unlocked=i=>i===0||window.GK_ALL||!!camp().done[MISS[i-1].id];
 function setupMission(id){const M=MI[id],C2=M.free?{tech:{}}:camp(),P=S.P[0];S.tier=M.tier;S.cfg=foeCfg(9999,0,1,1,1,1,1);P.designs=C2.designs?.length?C2.designs:[TRUCK,MGUN].map(d=>({...d}));
   for(const t of TECH){if(t.moon)continue;if(C2.tech[t.id]||t.tier<M.tier)P.tech[t.id]=1;if(t.tier<=M.tier-2)S.P[1].tech[t.id]=1}
   if(M.tier>2)for(const k of['cannon','regret','half','tracks'])S.P[1].tech[k]=1;if(M.tier>=4)for(const k of['rocket','overcomp','mortar'])S.P[1].tech[k]=1;

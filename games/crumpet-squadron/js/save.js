@@ -7,7 +7,7 @@ export function load() { try { const j = JSON.parse(localStorage.getItem(KEY) ||
 export function save() { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) { } }
 export const me = () => D.pilots[D.cur];
 export const key = (r, i) => r + i, stars = p => Object.values(p.stars).reduce((a, s) => a + s.filter(Boolean).length, 0), done = (p, r) => TOUR[r].filter((_, i) => p.stars[key(r, i)]).length;
-export const open = (p, r) => { const i = RIVALS.findIndex(q => q.id === r); return i === 0 || done(p, RIVALS[i - 1].id) >= 5; }, ready = (p, r, i) => open(p, r) && (i === 0 || !!p.stars[key(r, i - 1)] || (i > 1 && !!p.stars[key(r, i - 2)] && i < 7));
+export const open = (p, r) => { const i = RIVALS.findIndex(q => q.id === r); return i === 0 || window.GK_ALL || done(p, RIVALS[i - 1].id) >= 5; }, ready = (p, r, i) => open(p, r) && (i === 0 || window.GK_ALL || !!p.stars[key(r, i - 1)] || (i > 1 && !!p.stars[key(r, i - 2)] && i < 7));
 const c = (n, k) => (n[k] || 0);
 export const MEDALS = [
   ['first', 'First Crumb', 'Finish a mission', p => p.wins >= 1, '#c3271f', '#f6d46b'], ['butter', 'Butter Cross', 'Make five soft landings', p => c(p.n, 'soft') >= 5, '#f6d46b', '#17335c'], ['pop', 'Poppers\' Ribbon', 'Pop ten balloons', p => c(p.n, 'balloon') >= 10, '#e07a2a', '#f4f1e6'], ['loop', 'Order of the Loop', 'Fly fifty loops', p => c(p.n, 'loop') >= 50, '#1f5a49', '#f6d46b'], ['ace', 'Five and Alive', 'Bring down five fighters', p => c(p.n, 'fighter') >= 5, '#17335c', '#c3271f'], ['fifty', 'Half a Hundred', 'Bring down fifty fighters', p => c(p.n, 'fighter') >= 50, '#17335c', '#f6d46b'],

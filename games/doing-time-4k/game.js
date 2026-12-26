@@ -2441,7 +2441,7 @@ const Run = {
     };
     (o.mods || []).forEach(m => { run.mods[m] = true; });
     for (const id in UPGRADES) if (UPGRADES[id].start) run.up[id] = 1;
-    let ids = (o.group || d.group).filter(id => SURVIVORS[id] && (id !== 'lamp' || d.unlocks.lamp));
+    let ids = (o.group || d.group).filter(id => SURVIVORS[id] && (id !== 'lamp' || window.GK_ALL || d.unlocks.lamp));
     if (ids.length < 1) ids = DEFAULT_GROUP.slice();
     ids = ids.slice(0, clamp(o.count || 4, 1, 5));
     const r = new RNG(seed);
@@ -4814,7 +4814,7 @@ class CharacterPrepScene {
   enter() {
     this.t = 0; const d = Save.data; this.pre = {}; for (const id of SURV_ORDER) { const s = new Survivor(id); s.morale = 78; this.pre[id] = s; }
     const inG = id => d.group.indexOf(id) >= 0;
-    const items = SURV_ORDER.map(id => ({ sid: id, label: () => (inG(id) ? '[x] ' : '[ ] ') + SURVIVORS[id].short, right: () => (id === 'lamp' && !d.unlocks.lamp ? 'locked' : SURVIVORS[id].skill.split(':')[0].slice(0, 22)), dis: () => (id === 'lamp' && !d.unlocks.lamp ? 'Finish the story once to meet them.' : false),
+    const items = SURV_ORDER.map(id => ({ sid: id, label: () => (inG(id) ? '[x] ' : '[ ] ') + SURVIVORS[id].short, right: () => (id === 'lamp' && !window.GK_ALL && !d.unlocks.lamp ? 'locked' : SURVIVORS[id].skill.split(':')[0].slice(0, 22)), dis: () => (id === 'lamp' && !window.GK_ALL && !d.unlocks.lamp ? 'Finish the story once to meet them.' : false),
       sub: 'Press to add or remove from the group (1 to 5).', act: () => { if (inG(id)) { if (d.group.length > 1) d.group.splice(d.group.indexOf(id), 1); } else if (d.group.length < 5) d.group.push(id); else Game.toast('The landing is full', 'Five at most.', 'warn'); Save.write(); this.pre[id].gestureT = 1; } }));
     items.push({ type: 'choice', label: 'Palette', choices: [0, 1, 2, 3], get: () => d.equip.variant[this.cur] || 0, set: v => { const key = this.cur + ':' + v, own = v === 0 || d.unlocks.variants[key]; if (!own) { if (d.embers >= VARIANT_COST[v]) { d.embers -= VARIANT_COST[v]; d.unlocks.variants[key] = 1; Snd.sfx('unlock'); } else { Game.toast('Not enough Embers', 'This palette costs ' + VARIANT_COST[v] + '.', 'warn'); return; } } d.equip.variant[this.cur] = v; this.pre[this.cur].variant = v; Save.write(); }, fmt: v => ['Signature', 'Dusk', 'Morning', 'Festival'][v] + (v && !d.unlocks.variants[this.cur + ':' + v] ? ' (' + VARIANT_COST[v] + ' Embers)' : ''), sub: 'Four color schemes each. The world stays grey either way.' });
     this.cur = d.group[0] || 'marta';
@@ -18194,7 +18194,7 @@ Object.assign(FUN_FEATS, { yd_out: { n: 'Actual Sky', d: 'Step out into the yard
    Walk is quiet, sprint is not. Crouch behind the tables. Throw soap.
    Produced by Jack Orville Rose Jr
    ========================================================================== */
-const BIG = { keys: ['county', 'riverside', 'northgate', 'armoury', 'harbour'], open(i) { return i === 0 || !!num(Save.data.scores['bn_' + this.keys[i - 1]]) || !!num(Save.data.scores['bn_' + this.keys[i]]); } };
+const BIG = { keys: ['county', 'riverside', 'northgate', 'armoury', 'harbour'], open(i) { return i === 0 || window.GK_ALL || !!num(Save.data.scores['bn_' + this.keys[i - 1]]) || !!num(Save.data.scores['bn_' + this.keys[i]]); } };
 const BIG_SAY = {
   huh: ['Hm?', 'Who is there?', 'What was that?', 'Hello?', 'I heard that.'], see: ['HEY!', 'STOP RIGHT THERE!', 'RUNNER!', 'I SEE YOU!', 'YOU! ORANGE!'], lost: ['Where did he go?', 'He was RIGHT there.', 'Nothing. Rats.', 'I need a new job.', 'Control, it was nothing. Again.'], soap: ['Is that... soap?', 'Why is there soap.', 'Lavender?', 'Somebody dropped the soap.'], idle: ['Quiet night.', 'Four more hours.', 'I should have been a dentist.', 'Did I lock the gym?', 'La la la, doing my rounds.', 'My torch is a loyal friend.'],
   caught: ['"Nice try," says the officer, kindly, and walks you back.', 'You are walked back to where you started. He holds the door for you. It is humiliating.', '"Where were you going?" You say "the bathroom". There is a bathroom in your cell.', 'He is not even angry. He is just disappointed.', 'You are caught. Somebody on tier three starts a slow clap.']
