@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
 
 <title>The Last Warm Thing</title>
 <meta name="claude:search" content="The Last Warm Thing is a playable 2.5D puzzle platformer with realistic lighting, snow, water and fur, drawn at up to 4K. Marlow, a stoat in a teal scarf, carries the last lit lantern through fifteen chapters: water freezes where the light is not, vines wake where it is. Atmospheric side-scrolling adventure game with keyboard, controller and touch controls.">
@@ -85,6 +85,52 @@ kbd{font:700 .85em 'Alegreya Sans',sans-serif;background:var(--warm);color:#2b1b
 
 <script src="../shared/truelight.js" data-look='{"detail":0.2,"scale":0.5,"bump":0.5,"gloss":0.6,"ao":0.9,"radius":0.7,"reach":60,"bounce":0.4,"bloom":0.08,"clarity":0.22,"film":0.15,"calm":0.08,"sharp":0.2,"vig":0,"grain":0,"warm":0}'></script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<!-- speed: made by speed/tune.mjs, do not edit by hand -->
+<link rel="modulepreload" href="./js/sim.js">
+<link rel="modulepreload" href="./js/levels.js">
+<link rel="modulepreload" href="./js/world.js">
+<link rel="modulepreload" href="./js/hero.js">
+<link rel="modulepreload" href="./js/gfx.js">
+<link rel="modulepreload" href="./js/audio.js">
+<link rel="modulepreload" href="./js/kit.js">
+<link rel="modulepreload" href="./js/levels2.js">
+<link rel="modulepreload" href="./js/places.js">
+<link rel="modulepreload" href="./js/things.js">
+<link rel="modulepreload" href="./vendor/three.core.min.js">
+<link rel="preload" as="font" type="font/woff2" href="./fonts/gloock-latin-400-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/alegreya-sans-latin-500-normal.woff2" crossorigin>
+<link rel="preload" as="image" href="./art/frost.svg" crossorigin fetchpriority="low">
+<link rel="prefetch" href="./tex/rock_c.webp">
+<link rel="prefetch" href="./tex/snow_c.webp">
+<link rel="prefetch" href="./tex/grass_c.webp">
+<link rel="prefetch" href="./tex/bark_c.webp">
+<link rel="prefetch" href="./tex/wood_c.webp">
+<link rel="prefetch" href="./tex/metal_c.webp">
+<link rel="prefetch" href="./tex/ice_c.webp">
+<link rel="prefetch" href="./tex/stone_c.webp">
+<link rel="prefetch" href="./tex/sand_c.webp">
+<link rel="prefetch" href="./tex/gravel_c.webp">
+<link rel="prefetch" href="./tex/litter_c.webp">
+<link rel="prefetch" href="./tex/salt_c.webp">
+<link rel="prefetch" href="./tex/cobble_c.webp">
+<link rel="prefetch" href="./tex/cards.webp">
+<link rel="prefetch" href="./tex/marlow.json">
+<link rel="preload" as="image" href="../shared/surf/detail.jpg" crossorigin fetchpriority="low">
+<link rel="prefetch" href="./tex/snow_d.webp">
+<link rel="prefetch" href="./tex/bark_d.webp">
+<link rel="prefetch" href="./tex/salt_d.webp">
+<link rel="prefetch" href="./tex/wood_d.webp">
+<link rel="prefetch" href="./tex/cobble_d.webp">
+<link rel="prefetch" href="./tex/stone_d.webp">
+<link rel="prefetch" href="./tex/sand_d.webp">
+<link rel="prefetch" href="./tex/ice_d.webp">
+<link rel="prefetch" href="./tex/rock_d.webp">
+<link rel="prefetch" href="./tex/gravel_d.webp">
+<link rel="prefetch" href="./tex/metal_d.webp">
+<link rel="prefetch" href="./tex/litter_d.webp">
+<link rel="prefetch" href="./tex/grass_d.webp">
+<script>/* keeps downloaded files for the next visit, see speed-sw.js */if(/\.github\.io$/.test(location.hostname)&&'serviceWorker'in navigator)addEventListener('load',function(){setTimeout(function(){navigator.serviceWorker.register('../speed-sw.js',{scope:'./'}).then(function(){return navigator.serviceWorker.ready}).then(function(r){setTimeout(function(){r.active&&r.active.postMessage({keep:performance.getEntriesByType('resource').map(function(e){return e.name})})},4000)}).catch(function(){})},2500)})</script>
+<!-- /speed -->
 <script type="module" src="./js/main.js"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8">
+<head><meta charset="utf-8"><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1d1b19">
 <title>PopStudio03</title>
@@ -15,6 +15,32 @@
 <script type="importmap">
 { "imports": { "three": "./vendor/three/three.module.min.js", "three/addons/": "./vendor/three/addons/" } }
 </script>
+<!-- speed: made by speed/tune.mjs, do not edit by hand -->
+<link rel="modulepreload" href="./js/art.js">
+<link rel="modulepreload" href="./js/audio.js">
+<link rel="modulepreload" href="./js/book3d.js">
+<link rel="modulepreload" href="./js/film.js">
+<link rel="modulepreload" href="./js/mechanics.js">
+<link rel="modulepreload" href="./js/beasts.js">
+<link rel="modulepreload" href="./vendor/three/addons/postprocessing/EffectComposer.js">
+<link rel="modulepreload" href="./vendor/three/addons/postprocessing/RenderPass.js">
+<link rel="modulepreload" href="./vendor/three/addons/postprocessing/BokehPass.js">
+<link rel="modulepreload" href="./vendor/three/addons/postprocessing/OutputPass.js">
+<link rel="modulepreload" href="./vendor/three/addons/environments/RoomEnvironment.js">
+<link rel="modulepreload" href="../shared/popstage.js">
+<link rel="modulepreload" href="./vendor/three/addons/shaders/CopyShader.js">
+<link rel="modulepreload" href="./vendor/three/addons/postprocessing/ShaderPass.js">
+<link rel="modulepreload" href="./vendor/three/addons/postprocessing/MaskPass.js">
+<link rel="modulepreload" href="./vendor/three/addons/postprocessing/Pass.js">
+<link rel="modulepreload" href="./vendor/three/addons/shaders/BokehShader.js">
+<link rel="modulepreload" href="./vendor/three/addons/shaders/OutputShader.js">
+<link rel="preload" as="font" type="font/woff2" href="./fonts/abril-fatface-latin-400-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/alegreya-latin-400-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/alegreya-latin-500-normal.woff2" crossorigin>
+<link rel="prefetch" href="./data/books.json">
+<link rel="prefetch" href="./data/art.json">
+<script>/* keeps downloaded files for the next visit, see speed-sw.js */if(/\.github\.io$/.test(location.hostname)&&'serviceWorker'in navigator)addEventListener('load',function(){setTimeout(function(){navigator.serviceWorker.register('../speed-sw.js',{scope:'./'}).then(function(){return navigator.serviceWorker.ready}).then(function(r){setTimeout(function(){r.active&&r.active.postMessage({keep:performance.getEntriesByType('resource').map(function(e){return e.name})})},4000)}).catch(function(){})},2500)})</script>
+<!-- /speed -->
 </head>
 <body>
 <div id="app">

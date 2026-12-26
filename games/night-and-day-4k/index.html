@@ -1,7 +1,64 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
+<!-- speed: made by speed/tune.mjs, do not edit by hand -->
+<script>/* music comes after pictures and code */(function(f){window.fetch=function(u,o){return typeof u==='string'&&/\.(mp3|ogg|m4a|wav)(\?|$)/i.test(u)&&!(o&&o.priority)?f.call(this,u,Object.assign({priority:'low'},o)):f.apply(this,arguments)}})(window.fetch)</script>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/caprasimo.woff2" crossorigin>
+<link rel="preload" as="image" href="./assets/sky/moon.webp" crossorigin fetchpriority="low">
+<link rel="prefetch" href="../inkbound/engine.bin">
+<link rel="prefetch" href="./index.pck?v=7f700bbf">
+<link rel="prefetch" href="./assets/kit.json">
+<link rel="prefetch" href="./assets/kit.bin">
+<link rel="prefetch" href="../night-and-day/music/041_Under_the_Falling_Crane.mp3">
+<link rel="prefetch" href="./assets/tex/gold_c.webp">
+<link rel="prefetch" href="./assets/tex/steel_c.webp">
+<link rel="prefetch" href="./assets/tex/sandstone_c.webp">
+<link rel="prefetch" href="./assets/tex/bluestone_c.webp">
+<link rel="prefetch" href="./assets/tex/bark_oak_c.webp">
+<link rel="prefetch" href="./assets/tex/wood_c.webp">
+<link rel="prefetch" href="./assets/tex/rust_c.webp">
+<link rel="prefetch" href="./assets/tex/marble_c.webp">
+<link rel="prefetch" href="./assets/tex/concrete_c.webp">
+<link rel="prefetch" href="./assets/tex/a_rocks_c.webp">
+<link rel="prefetch" href="./assets/tex/a_plants_c.webp">
+<link rel="prefetch" href="./assets/tex/a_things_c.webp">
+<link rel="prefetch" href="./assets/tex/volcanic_c.webp">
+<link rel="prefetch" href="./assets/tex/cloth_c.webp">
+<link rel="prefetch" href="./assets/tex/rockface_c.webp">
+<link rel="prefetch" href="./assets/tex/grass_c.webp">
+<link rel="prefetch" href="./assets/tex/leaf_oak_c.webp">
+<link rel="prefetch" href="./assets/tex/bark_pine_c.webp">
+<link rel="prefetch" href="./assets/tex/leaf_pine_c.webp">
+<link rel="prefetch" href="./assets/tex/plaster_c.webp">
+<link rel="prefetch" href="./assets/tex/rooftile_c.webp">
+<link rel="prefetch" href="./assets/tex/brick_c.webp">
+<link rel="prefetch" href="./assets/tex/gold_n.webp">
+<link rel="prefetch" href="./assets/tex/wood_n.webp">
+<link rel="prefetch" href="./assets/tex/plaster_n.webp">
+<link rel="prefetch" href="./assets/tex/leaf_oak_n.webp">
+<link rel="prefetch" href="./assets/tex/bluestone_n.webp">
+<link rel="prefetch" href="./assets/tex/a_things_n.webp">
+<link rel="prefetch" href="./assets/tex/a_rocks_n.webp">
+<link rel="prefetch" href="./assets/tex/rooftile_n.webp">
+<link rel="prefetch" href="./assets/tex/rockface_n.webp">
+<link rel="prefetch" href="./assets/tex/marble_n.webp">
+<link rel="prefetch" href="./assets/tex/concrete_n.webp">
+<link rel="prefetch" href="./assets/tex/a_plants_n.webp">
+<link rel="prefetch" href="./assets/tex/steel_n.webp">
+<link rel="prefetch" href="./assets/tex/leaf_pine_n.webp">
+<link rel="prefetch" href="./assets/tex/brick_n.webp">
+<link rel="prefetch" href="./assets/tex/rust_n.webp">
+<link rel="prefetch" href="./assets/tex/cloth_n.webp">
+<link rel="prefetch" href="./assets/tex/sandstone_n.webp">
+<link rel="prefetch" href="./assets/tex/volcanic_n.webp">
+<link rel="prefetch" href="./assets/tex/bark_oak_n.webp">
+<link rel="prefetch" href="./assets/tex/bark_pine_n.webp">
+<link rel="prefetch" href="./assets/tex/grass_n.webp">
+<link rel="preload" as="image" href="./assets/sky/fair.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/sky/fleece.webp" crossorigin fetchpriority="low">
+<script>/* keeps downloaded files for the next visit, see speed-sw.js */if(/\.github\.io$/.test(location.hostname)&&'serviceWorker'in navigator)addEventListener('load',function(){setTimeout(function(){navigator.serviceWorker.register('../speed-sw.js',{scope:'./'}).then(function(){return navigator.serviceWorker.ready}).then(function(r){setTimeout(function(){r.active&&r.active.postMessage({keep:performance.getEntriesByType('resource').map(function(e){return e.name})})},4000)}).catch(function(){})},2500)})</script>
+<!-- /speed -->
 
 <title>Night and Day Remastered</title>
 <meta name="description" content="Night and Day rebuilt in realistic 3D: 24 lands under a moving sun and moon, and the same 96 levels.">
@@ -12,7 +69,7 @@
 <meta name="author" content="Jack Orville Rose Jr">
 <!-- Produced by Jack Orville Rose Jr -->
 <style>
-@font-face{font-family:Caprasimo;src:url(fonts/caprasimo.woff2) format("woff2")}
+@font-face{font-display:swap;font-family:Caprasimo;src:url(fonts/caprasimo.woff2) format("woff2")}
 html,body,#canvas,#view{margin:0;padding:0;border:0}
 body{background:#12132e;overflow:hidden;touch-action:none;height:100vh}
 #view{position:fixed;inset:0;width:100vw;height:100vh;display:block}#still{position:fixed;inset:0;overflow:hidden;opacity:0;transition:opacity .4s;background:#0a0b1c}#still.on{opacity:1}#still img{position:absolute;left:-4%;top:-4%;width:108%;height:108%;object-fit:cover;opacity:0;transition:opacity .7s;animation:pan 46s ease-in-out infinite alternate}@keyframes pan{to{transform:translate(-2.6%,1.4%) scale(1.03)}}

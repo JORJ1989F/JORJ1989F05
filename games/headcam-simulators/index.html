@@ -2,7 +2,7 @@
 <!-- Headcam Simulators. Produced by Jack Orville Rose Jr -->
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Headcam simulators</title>
 <meta name="claude:search" content="A collection of first-person 3D action-sport simulator games that run in the browser: skiing, surfing, wingsuit, motocross, fighter jet, diving with orcas, firefighting and more. Pick a tile, read the controls, and play for medals. Wide action-camera view with photo-scanned terrain, real-time lighting and output up to 4K.">
@@ -122,6 +122,59 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <div id="nogl" class="sheet" hidden style="z-index:20"><div class="p"><h1>WebGL 2 is needed</h1><p>This browser could not start 3D graphics. Try a current version of Chrome, Edge, Firefox or Safari with hardware acceleration on.</p></div></div>
 
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+<!-- speed: made by speed/tune.mjs, do not edit by hand -->
+<link rel="modulepreload" href="./js/core.js">
+<link rel="modulepreload" href="./js/world.js">
+<link rel="modulepreload" href="./js/sims/index.js">
+<link rel="modulepreload" href="./js/people.js">
+<link rel="modulepreload" href="./js/models.js">
+<link rel="modulepreload" href="./lib/three.module.min.js">
+<link rel="modulepreload" href="./js/sims/snow.js">
+<link rel="modulepreload" href="./js/sims/dirt.js">
+<link rel="modulepreload" href="./js/sims/air.js">
+<link rel="modulepreload" href="./js/sims/water.js">
+<link rel="modulepreload" href="./js/sims/more.js">
+<link rel="modulepreload" href="./js/town.js">
+<link rel="modulepreload" href="./js/ride.js">
+<link rel="modulepreload" href="./js/rig.js">
+<link rel="modulepreload" href="./js/sea.js">
+<link rel="modulepreload" href="./js/flight.js">
+<link rel="preload" as="font" type="font/woff2" href="./lib/archivo.woff2" crossorigin>
+<link rel="preload" as="image" href="./tex/noise.png" fetchpriority="low">
+<link rel="preload" as="image" href="./shot/ski.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./shot/skijump.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./shot/luge.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./shot/snowmobile.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./shot/towsled.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./shot/summit.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./shot/dog.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./shot/redrock.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./shot/urban.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./shot/motocross.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./shot/hillclimb.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./shot/quarterpipe.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./shot/road.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./shot/jet.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./shot/eclipse.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./shot/airrace.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./shot/biplane.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./shot/skydive.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./shot/tower.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./shot/chasm.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./shot/balloondrop.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./shot/acro.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./shot/wingsuit.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./shot/eagle.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./shot/drone.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./shot/balloonfoot.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./shot/ropeswing.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./shot/surf.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./shot/foil.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./shot/kayak.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./shot/hammerhead.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./shot/orca.jpg" fetchpriority="low">
+<script>/* keeps downloaded files for the next visit, see speed-sw.js */if(/\.github\.io$/.test(location.hostname)&&'serviceWorker'in navigator)addEventListener('load',function(){setTimeout(function(){navigator.serviceWorker.register('../speed-sw.js',{scope:'./'}).then(function(){return navigator.serviceWorker.ready}).then(function(r){setTimeout(function(){r.active&&r.active.postMessage({keep:performance.getEntriesByType('resource').map(function(e){return e.name})})},4000)}).catch(function(){})},2500)})</script>
+<!-- /speed -->
 <script type="module" src="js/main.js"></script>
 </body>
 </html>

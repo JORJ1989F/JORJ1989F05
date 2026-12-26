@@ -1,6 +1,85 @@
 <!doctype html>
 <!-- SUNLESS ATLAS. Produced by Jack Orville Rose Jr. -->
-<html lang="en"><head><meta charset="utf-8"><title>Sunless Atlas</title>
+<html lang="en"><head><meta charset="utf-8"><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
+<!-- speed: made by speed/tune.mjs, do not edit by hand -->
+<link rel="preload" as="font" type="font/woff2" href="./fonts/kalam7.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/nunito700.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/nunito800.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/kalam4.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/nunito400.woff2" crossorigin>
+<link rel="prefetch" href="./audio/loops.json">
+<link rel="prefetch" href="./audio/sfx.json">
+<link rel="prefetch" href="./voice/len.json">
+<link rel="prefetch" href="./cave/air.bin">
+<link rel="prefetch" href="./mdl/fern_02.glb">
+<link rel="prefetch" href="./mdl/namaqualand_stones_01.glb">
+<link rel="prefetch" href="./mdl/rock_07.glb">
+<link rel="preload" as="image" href="./tex/lime_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/lime_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/mossrock_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/mossrock_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/moss_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/moss_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/pale_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/pale_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/marble_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/marble_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/crackle_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/crackle_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/dark_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/dark_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/wetrock_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/wetrock_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/gravel_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/gravel_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/rubble_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/rubble_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/strata_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/strata_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/sandstone_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/sandstone_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/sand_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/sand_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/milk_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/milk_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/ice_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/ice_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/coir_n.webp" crossorigin fetchpriority="low">
+<link rel="prefetch" href="./mdl/rock_09.glb">
+<link rel="prefetch" href="./mdl/namaqualand_boulder_05.glb">
+<link rel="prefetch" href="./plush/rhea.bin">
+<link rel="prefetch" href="./plush/moss.bin">
+<link rel="prefetch" href="./plush/dot.bin">
+<link rel="prefetch" href="./plush/percival.bin">
+<link rel="prefetch" href="./plush/pika.bin">
+<link rel="prefetch" href="./plush/newt.bin">
+<link rel="prefetch" href="./plush/batpup.bin">
+<link rel="prefetch" href="./plush/tortoise.bin">
+<link rel="prefetch" href="./plush/fennec.bin">
+<link rel="prefetch" href="./plush/pillbug.bin">
+<link rel="prefetch" href="./plush/cricket.bin">
+<link rel="prefetch" href="./plush/crab.bin">
+<link rel="prefetch" href="./plush/packrat.bin">
+<link rel="prefetch" href="./plush/fish.bin">
+<link rel="prefetch" href="./plush/puffer.bin">
+<link rel="prefetch" href="./plush/bat.bin">
+<link rel="prefetch" href="./plush/owl.bin">
+<link rel="prefetch" href="./plush/moth.bin">
+<link rel="prefetch" href="./plush/scorpion.bin">
+<link rel="prefetch" href="./plush/viper.bin">
+<link rel="prefetch" href="./plush/thorn.bin">
+<link rel="prefetch" href="./plush/burrow.bin">
+<link rel="prefetch" href="./plush/chandelier.bin">
+<link rel="prefetch" href="./plush/undertow.bin">
+<link rel="prefetch" href="./plush/choir.bin">
+<link rel="prefetch" href="./plush/umber.bin">
+<link rel="preload" as="image" href="./tex/coir_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/water_n.jpg" crossorigin fetchpriority="low">
+<link rel="prefetch" href="./cave/01.bin">
+<style>#boot{transition-duration:.15s!important;transition-delay:0s!important}</style>
+<script>/* keeps downloaded files for the next visit, see speed-sw.js */if(/\.github\.io$/.test(location.hostname)&&'serviceWorker'in navigator)addEventListener('load',function(){setTimeout(function(){navigator.serviceWorker.register('../speed-sw.js',{scope:'./'}).then(function(){return navigator.serviceWorker.ready}).then(function(r){setTimeout(function(){r.active&&r.active.postMessage({keep:performance.getEntriesByType('resource').map(function(e){return e.name})})},4000)}).catch(function(){})},2500)})</script>
+<!-- /speed -->
+<title>Sunless Atlas</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="author" content="Produced by Jack Orville Rose Jr">
 <meta name="description" content="Sunless Atlas is a realistic 3D cave-exploring platformer. Rhea Colt, a plush pony diver, and her dog Moss map one giant sunken cavern with a line that always reels them home. 36 charts, five bosses, time trials, keyboard, controller and touch.">

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
 
 <!-- Dead Mile. Produced by Jack Orville Rose Jr -->
 <title>Dead Mile</title>
@@ -27,6 +27,125 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 </style>
 <script src="../shared/truelight.js" data-look='{"detail":0.2,"scale":0.5,"bump":0.5,"gloss":0.6,"ao":0.9,"radius":0.8,"reach":70,"bounce":0.4,"bloom":0.08,"clarity":0.22,"film":0.15,"calm":0.08,"sharp":0.2,"vig":0,"grain":0,"warm":0}'></script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/utils/BufferGeometryUtils.js":"./vendor/BufferGeometryUtils.js"}}</script>
+<!-- speed: made by speed/tune.mjs, do not edit by hand -->
+<link rel="modulepreload" href="./vendor/three.module.min.js">
+<link rel="modulepreload" href="./vendor/BufferGeometryUtils.js">
+<link rel="preload" as="font" type="font/woff2" href="./fonts/overpass-latin-800-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/overpass-latin-700-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/overpass-latin-900-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/overpass-latin-600-normal.woff2" crossorigin>
+<link rel="preload" as="image" href="../shared/surf/detail.jpg" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./surf/plants.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/asphalt_c.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/asphalt_n.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/cracked_c.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/cracked_n.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/concrete_c.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/concrete_n.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/plaster_c.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/plaster_n.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/brick_c.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/brick_n.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/brickr_c.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/brickr_n.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/brickw_c.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/brickw_n.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/block_c.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/block_n.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/plank_c.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/plank_n.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/boards_c.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/boards_n.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/oak_c.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/oak_n.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/rust_c.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/rust_n.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/metal_c.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/metal_n.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/corr_c.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/corr_n.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/grass_c.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/grass_n.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/turf_c.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/turf_n.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/gravel_c.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/gravel_n.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/leaves_c.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/leaves_n.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/mud_c.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/mud_n.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/rock_c.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/rock_n.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/snow_c.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/snow_n.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/cobble_c.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/cobble_n.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/paving_c.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/paving_n.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/stone_c.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/stone_n.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/siding_c.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/siding_n.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/subway_c.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/subway_n.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/tile_c.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/tile_n.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/vinyl_c.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/vinyl_n.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/wool_c.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/wool_n.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/bark_c.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/bark_n.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/mosaic_c.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/mosaic_n.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/canvas_c.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/canvas_n.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/ceil_c.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/ceil_n.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/herring_c.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/herring_n.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/plate_c.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/plate_n.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/sand_c.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/sand_n.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/ice_c.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/ice_n.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/salt_c.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/salt_n.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/ash_c.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/ash_n.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/hedge_c.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./surf/hedge_n.webp" fetchpriority="low">
+<link rel="prefetch" href="./people/z0.bin">
+<link rel="prefetch" href="./people/z1.bin">
+<link rel="prefetch" href="./people/z2.bin">
+<link rel="prefetch" href="./people/z3.bin">
+<link rel="prefetch" href="./people/z4.bin">
+<link rel="prefetch" href="./people/z5.bin">
+<link rel="prefetch" href="./people/z6.bin">
+<link rel="prefetch" href="./people/z7.bin">
+<link rel="preload" as="image" href="./people/z0_c.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./people/z0_n.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./people/z1_c.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./people/z1_n.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./people/z2_c.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./people/z2_n.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./people/z3_c.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./people/z3_n.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./people/z4_c.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./people/z4_n.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./people/z5_c.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./people/z5_n.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./people/z6_c.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./people/z6_n.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./people/z7_c.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./people/z7_n.jpg" fetchpriority="low">
+<link rel="prefetch" href="./people/mara.bin">
+<link rel="preload" as="image" href="./people/mara_c.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./people/mara_n.jpg" fetchpriority="low">
+<style>#load{transition-duration:.15s!important;transition-delay:0s!important}</style>
+<script>/* keeps downloaded files for the next visit, see speed-sw.js */if(/\.github\.io$/.test(location.hostname)&&'serviceWorker'in navigator)addEventListener('load',function(){setTimeout(function(){navigator.serviceWorker.register('../speed-sw.js',{scope:'./'}).then(function(){return navigator.serviceWorker.ready}).then(function(r){setTimeout(function(){r.active&&r.active.postMessage({keep:performance.getEntriesByType('resource').map(function(e){return e.name})})},4000)}).catch(function(){})},2500)})</script>
+<!-- /speed -->
 </head>
 <body>
 <canvas id="c" tabindex="0" aria-label="Dead Mile game view"></canvas>

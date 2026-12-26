@@ -1,7 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
+<!-- speed: made by speed/tune.mjs, do not edit by hand -->
+<script>/* music comes after pictures and code */(function(f){window.fetch=function(u,o){return typeof u==='string'&&/\.(mp3|ogg|m4a|wav)(\?|$)/i.test(u)&&!(o&&o.priority)?f.call(this,u,Object.assign({priority:'low'},o)):f.apply(this,arguments)}})(window.fetch)</script>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/caprasimo.woff2" crossorigin>
+<link rel="prefetch" href="../inkbound/engine.bin">
+<link rel="prefetch" href="./index.pck?v=af305a36">
+<link rel="prefetch" href="./music/041_Under_the_Falling_Crane.mp3">
+<script>/* keeps downloaded files for the next visit, see speed-sw.js */if(/\.github\.io$/.test(location.hostname)&&'serviceWorker'in navigator)addEventListener('load',function(){setTimeout(function(){navigator.serviceWorker.register('../speed-sw.js',{scope:'./'}).then(function(){return navigator.serviceWorker.ready}).then(function(r){setTimeout(function(){r.active&&r.active.postMessage({keep:performance.getEntriesByType('resource').map(function(e){return e.name})})},4000)}).catch(function(){})},2500)})</script>
+<!-- /speed -->
 
 <title>Night and Day</title>
 <meta name="description" content="Switch the world between night and day to find the way through 96 levels.">
@@ -12,7 +20,7 @@
 <meta name="author" content="Jack Orville Rose Jr">
 <!-- Produced by Jack Orville Rose Jr -->
 <style>
-@font-face{font-family:Caprasimo;src:url(fonts/caprasimo.woff2) format("woff2")}
+@font-face{font-display:swap;font-family:Caprasimo;src:url(fonts/caprasimo.woff2) format("woff2")}
 html,body,#canvas{margin:0;padding:0;border:0}
 body{background:#12132e;overflow:hidden;touch-action:none;height:100vh}
 #canvas{display:block}#canvas:focus{outline:none}

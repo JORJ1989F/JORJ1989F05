@@ -1,6 +1,61 @@
 <!DOCTYPE html>
 <!-- Last Ferry Signal. Produced by Jack Orville Rose Jr -->
-<html lang="en"><head><meta charset="utf-8"><title>Last Ferry Signal</title>
+<html lang="en"><head><meta charset="utf-8"><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
+<!-- speed: made by speed/tune.mjs, do not edit by hand -->
+<link rel="preload" as="font" type="font/woff2" href="./assets/kalam-latin-700-normal-D2H-9ISU.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./assets/nunito-sans-latin-400-normal-AkRraKH2.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./assets/nunito-sans-latin-700-normal-CICRJDmU.woff2" crossorigin>
+<link rel="prefetch" href="./assets/plush/marek.glb">
+<link rel="prefetch" href="./assets/plush/warden.glb">
+<link rel="prefetch" href="./assets/plush/osk.glb">
+<link rel="prefetch" href="./assets/plush/bettine.glb">
+<link rel="preload" as="image" href="./assets/tex/felt_o.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/felt_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/felt_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/deck_o.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/deck_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/deck_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/tarred_o.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/tarred_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/tarred_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/bleached_o.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/bleached_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/bleached_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/pine_o.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/pine_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/pine_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/paintred_o.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/paintred_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/paintred_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/rope_o.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/rope_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/rope_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/brass_o.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/brass_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/brass_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/steel_o.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/steel_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/steel_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/net_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/net_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/burlap_o.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/burlap_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/burlap_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/canvas_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/leather_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/oilskin_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tex/knit_c.webp" crossorigin fetchpriority="low">
+<link rel="prefetch" href="./assets/plush/tobiah.glb">
+<link rel="prefetch" href="./assets/plush/pell.glb">
+<link rel="prefetch" href="./assets/plush/goose.glb">
+<link rel="prefetch" href="./assets/plush/halvard.glb">
+<link rel="prefetch" href="./assets/plush/imre.glb">
+<link rel="prefetch" href="./assets/plush/stroud.glb">
+<link rel="prefetch" href="./assets/plush/lune.glb">
+<link rel="prefetch" href="./assets/plush/ysa.glb">
+<script>/* keeps downloaded files for the next visit, see speed-sw.js */if(/\.github\.io$/.test(location.hostname)&&'serviceWorker'in navigator)addEventListener('load',function(){setTimeout(function(){navigator.serviceWorker.register('../speed-sw.js',{scope:'./'}).then(function(){return navigator.serviceWorker.ready}).then(function(r){setTimeout(function(){r.active&&r.active.postMessage({keep:performance.getEntriesByType('resource').map(function(e){return e.name})})},4000)}).catch(function(){})},2500)})</script>
+<!-- /speed -->
+<title>Last Ferry Signal</title>
 <meta name="claude:search" content="Last Ferry Signal is a 3D stealth and mystery adventure game with a cast of cute plush animals. You play Marek, an otter diver stranded in a foggy fishing town, who hides from badger wardens, solves puzzles, gathers six beacon parts and calls the last ferry home. It has a story mode, a replayable Fog Run mode, four difficulties and several endings.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="author" content="Produced by Jack Orville Rose Jr">
 <link rel="icon" href="./icon.png"><link rel="apple-touch-icon" href="./icon.png">  <script type="module" crossorigin src="./assets/index-CibCoA29.js"></script>
