@@ -1,13 +1,13 @@
 // Every surface in the game is painted here at start-up: GPU-baked tiling materials and canvas-painted foliage.
 import * as THREE from 'three';
-const COMMON=`precision highp float;varying vec2 vUv;uniform float px;
+const COMMON=`precision highp float;varying vec2 vUv;uniform float px;uniform int spZ;/* spZ is always 0: it only keeps the shader compiler from writing the loops out in full */
 float h1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 vec2 h2(vec2 p){return vec2(h1(p),h1(p+19.19));}
 float vn(vec2 p,vec2 per){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);
  return mix(mix(h1(mod(i,per)),h1(mod(i+vec2(1,0),per)),f.x),mix(h1(mod(i+vec2(0,1),per)),h1(mod(i+vec2(1,1),per)),f.x),f.y);}
-float fbm(vec2 uv,float n,int o){float s=0.,a=.5;vec2 per=vec2(n);for(int i=0;i<8;i++){if(i>=o)break;s+=a*vn(uv*per+float(i)*.37*0.,per);per*=2.;a*=.5;}return s;}
+float fbm(vec2 uv,float n,int o){float s=0.,a=.5;vec2 per=vec2(n);for(int i=0;i<o+spZ;i++){s+=a*vn(uv*per+float(i)*.37*0.,per);per*=2.;a*=.5;}return s;}
 vec4 voro(vec2 p,vec2 per,float jit){vec2 n=floor(p),f=fract(p);float a=9.,b=9.;vec2 id=vec2(0);
- for(int j=-2;j<=2;j++)for(int i=-2;i<=2;i++){vec2 g=vec2(i,j),q=mod(n+g,per);vec2 o=.5+(h2(q)-.5)*jit;vec2 r=g+o-f;float d=dot(r,r);if(d<a){b=a;a=d;id=q;}else if(d<b)b=d;}
+ for(int j=-2;j<=2+spZ;j++)for(int i=-2;i<=2+spZ;i++){vec2 g=vec2(i,j),q=mod(n+g,per);vec2 o=.5+(h2(q)-.5)*jit;vec2 r=g+o-f;float d=dot(r,r);if(d<a){b=a;a=d;id=q;}else if(d<b)b=d;}
  return vec4(sqrt(a),sqrt(b),id);}
 float ss(float a,float b,float x){return smoothstep(a,b,x);}
 `;
@@ -70,14 +70,16 @@ export function bakeMaterials(R,aniso){
   const cam=new THREE.OrthographicCamera(-1,1,1,-1,0,1),sc=new THREE.Scene(),q=new THREE.Mesh(new THREE.PlaneGeometry(2,2));q.frustumCulled=false;sc.add(q);
   const out={},vs=`varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}`;
   const old=R.toneMapping;R.toneMapping=THREE.NoToneMapping;
+  const jobs=[],all=new THREE.Scene(); // every painter is made first, so the graphics driver can build them side by side
   for(const k in MAT){const m=MAT[k],o={};
     for(const pass of k==='noise'?['map']:['map','nrm']){
       const rt=new THREE.WebGLRenderTarget(m.size,m.size,{generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter,magFilter:THREE.LinearFilter,depthBuffer:false,wrapS:THREE.RepeatWrapping,wrapT:THREE.RepeatWrapping,colorSpace:pass==='map'&&k!=='noise'?THREE.SRGBColorSpace:THREE.NoColorSpace,anisotropy:aniso});
       const main=pass==='map'?`void main(){float h=H(vUv);gl_FragColor=vec4(C(vUv,h),clamp(h,0.,1.));}`:
-       `void main(){float e=px;float h=H(vUv);float a=H(vUv+vec2(e,0.)),b=H(vUv+vec2(0.,e));vec3 n=normalize(vec3((h-a)*${m.S.toFixed(1)},(h-b)*${m.S.toFixed(1)},1.));gl_FragColor=vec4(n*.5+.5,G(vUv,h));}`;
-      q.material=new THREE.ShaderMaterial({vertexShader:vs,fragmentShader:COMMON+m.src+main,uniforms:{px:{value:1/m.size}},depthTest:false,depthWrite:false});
-      R.setRenderTarget(rt);R.render(sc,cam);q.material.dispose();o[pass]=rt.texture;rt.texture.userData={rt}}
+       `void main(){float e=px,h=0.,a=0.,b=0.;for(int k=0;k<3+spZ;k++){float q=H(vUv+(k==1?vec2(e,0.):k==2?vec2(0.,e):vec2(0.)));if(k==0)h=q;else if(k==1)a=q;else b=q;}vec3 n=normalize(vec3((h-a)*${m.S.toFixed(1)},(h-b)*${m.S.toFixed(1)},1.));gl_FragColor=vec4(n*.5+.5,G(vUv,h));}`;
+      const mat=new THREE.ShaderMaterial({vertexShader:vs,fragmentShader:COMMON+m.src+main,uniforms:{px:{value:1/m.size}},depthTest:false,depthWrite:false});
+      jobs.push([rt,mat]);const w=new THREE.Mesh(q.geometry,mat);w.frustumCulled=false;all.add(w);o[pass]=rt.texture;rt.texture.userData={rt}}
     out[k]=o}
+  R.setRenderTarget(jobs[0][0]);R.compile(all,cam);for(const[rt,mat]of jobs){q.material=mat;R.setRenderTarget(rt);R.render(sc,cam);mat.dispose()}
   R.setRenderTarget(null);R.toneMapping=old;return out}
 
 // --- foliage, painted
