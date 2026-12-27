@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><script src="../shared/gamekit.js" data-game="night-and-day"></script>
+<script src="../shared/rumble.js" data-listen="1"></script>
 <script src="../shared/pop.js"></script><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
 <!-- speed: made by speed/tune.mjs, do not edit by hand -->
 <script>/* music comes after pictures and code */(function(f){window.fetch=function(u,o){return typeof u==='string'&&/\.(mp3|ogg|m4a|wav)(\?|$)/i.test(u)&&!(o&&o.priority)?f.call(this,u,Object.assign({priority:'low'},o)):f.apply(this,arguments)}})(window.fetch)</script>
@@ -36,7 +37,7 @@ h1 small{font-size:.38em;color:#fff;margin:0 .35em;vertical-align:.25em}
 p{margin:18px 0 0;font-size:clamp(17px,2.6vh,24px);color:#fff;paint-order:stroke fill;-webkit-text-stroke:5px #1a1446;min-height:1.4em}
 .day p{-webkit-text-stroke-color:#24507e}
 </style>
-<script src="../shared/truelight.js" data-look='{"detail":0,"ao":0,"bounce":0,"grain":0,"warm":0.05,"aa":0,"relief":0.55,"bloom":0.14,"clarity":0.3,"film":0.2,"calm":0.08,"sharp":0.25,"vig":0.14}'></script>
+<script src="../shared/truelight.js" data-look='{"start":0,"detail":0,"ao":0,"bounce":0,"grain":0,"warm":0.05,"aa":0,"relief":0.55,"bloom":0.14,"clarity":0.3,"film":0.2,"calm":0.08,"sharp":0.25,"vig":0.14}'></script>
 <script src="boost.js"></script>
 </head>
 <body>

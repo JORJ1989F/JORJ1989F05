@@ -4,6 +4,7 @@
 <!-- Produced by Jack Orville Rose Jr -->
 <meta name="author" content="Jack Orville Rose Jr">
 <meta charset="utf-8"><script src="../shared/gamekit.js" data-game="lockdown" data-move="wasd" data-btn="Use:KeyE,Pockets:Tab"></script>
+<script src="../shared/rumble.js"></script>
 <script src="../shared/pop.js"></script><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
 <!-- speed: made by speed/tune.mjs, do not edit by hand -->
 <link rel="preload" as="script" href="../shared/glowfx.js">
@@ -569,7 +570,7 @@ const Save = {
   defaults() {
     return {
       v: 1,
-      settings: { zoom: 1, music: 0.6, sfx: 0.8, mute: false, quality: 'high', lowfx: false, reduce: false, gentle: false, contrast: false,
+      settings: { zoom: 1, music: 0.6, sfx: 0.8, mute: false, quality: 'low', lowfx: false, reduce: false, gentle: false, contrast: false,
         text: 1, colorblind: false, rumble: true, haptics: true, autoInteract: false, btnSize: 1, btnOpacity: 0.7, holdToggle: false,
         diff: 'normal', subtitles: true, shadows: true, outlines: true, fxBW: false, fxGrain: false, fxVHS: false, keys: JSON.parse(JSON.stringify(KEY_DEFAULT)) },
       unlocks: { clothes: [], skins: ['plain'], perks: [], variants: {}, lamp: false },
@@ -16751,6 +16752,6 @@ MobileMode.init({
   if (document.body) start(); else addEventListener('DOMContentLoaded', start);
 })();
 </script>
-<script src="../shared/glowfx.js" data-for="#c" data-look='{"relief":0.6,"depth":0.4,"bloom":0.5,"knee":0.5,"haze":0.16,"hazeCol":[0.02,0.022,0.05],"grain":0.025,"vig":0.25,"sat":1.05,"warm":0.15}'></script>
+<script src="../shared/glowfx.js" data-for="#c" data-look='{"start":0,"relief":0.6,"depth":0.4,"bloom":0.5,"knee":0.5,"haze":0.16,"hazeCol":[0.02,0.022,0.05],"grain":0.025,"vig":0.25,"sat":1.05,"warm":0.15}'></script>
 </body>
 </html>

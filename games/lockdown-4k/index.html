@@ -3,7 +3,8 @@
 <head>
 <!-- Produced by Jack Orville Rose Jr -->
 <meta name="author" content="Jack Orville Rose Jr">
-<meta charset="utf-8"><script src="../shared/gamekit.js" data-game="lockdown-4k" data-move="wasd" data-btn="Use:KeyE,Pockets:Tab"></script>
+<meta charset="utf-8"><script src="../shared/gamekit.js" data-game="lockdown-4k" data-move="wasd" data-btn="Use:KeyE,Pockets:Tab" data-look="cap:1.1"></script>
+<script src="../shared/rumble.js"></script>
 <script src="../shared/pop.js"></script><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
 <!-- speed: made by speed/tune.mjs, do not edit by hand -->
 <link rel="prefetch" href="./gfx/p/marta.bin">
@@ -599,7 +600,7 @@ const Save = {
   defaults() {
     return {
       v: 1,
-      settings: { zoom: 1, music: 0.6, sfx: 0.8, mute: false, quality: 'high', lowfx: false, reduce: false, gentle: false, contrast: false,
+      settings: { zoom: 1, music: 0.6, sfx: 0.8, mute: false, quality: 'low', lowfx: false, reduce: false, gentle: false, contrast: false,
         text: 1, colorblind: false, rumble: true, haptics: true, autoInteract: false, btnSize: 1, btnOpacity: 0.7, holdToggle: false,
         diff: 'normal', subtitles: true, shadows: true, outlines: true, fxBW: false, fxGrain: false, fxVHS: false, keys: JSON.parse(JSON.stringify(KEY_DEFAULT)) },
       unlocks: { clothes: [], skins: ['plain'], perks: [], variants: {}, lamp: false },
@@ -3205,7 +3206,7 @@ const Render = {
     const fit = Math.min(aw / W, ah / H), dpr = clamp(num(window.devicePixelRatio, 1), 1, 3);
     const q = Save.data ? (Save.s.lowfx ? 'low' : Save.s.quality) : 'high', qs = q === 'low' ? 0.6 : q === 'medium' ? 0.8 : 1;
     const touch = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches), res = Save.data && Save.s.res || 'auto', nat = fit * dpr;
-    const goal = res === '4k' ? 2160 / H : res === '1440' ? 1440 / H : res === '1080' ? 1080 / H : touch ? Math.min(nat, 1440 / H) : 2160 / H;
+    const goal = res === '4k' ? 2160 / H : res === '1440' ? 1440 / H : res === '1080' ? 1080 / H : Math.min(nat, 1080 / H);
     this.S = clamp(goal * qs * this.resScale, 0.4, 4); if (this.fixS) this.S = this.fixS;
     const pw = Math.max(2, Math.round(W * this.S)), ph = Math.max(2, Math.round(H * this.S));
     this.canvas.width = pw; this.canvas.height = ph; this.canvas.style.width = Math.floor(W * fit) + 'px'; this.canvas.style.height = Math.floor(H * fit) + 'px';

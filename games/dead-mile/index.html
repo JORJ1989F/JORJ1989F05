@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><script src="../shared/gamekit.js" data-game="dead-mile" data-move="arrows" data-btn="Swap:KeyQ"></script>
+<meta charset="utf-8"><script src="../shared/gamekit.js" data-game="dead-mile" data-move="arrows" data-btn="Swap:KeyQ" data-look="cap:0.8"></script>
+<script src="../shared/rumble.js"></script>
 <script src="../shared/pop.js"></script><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
 <!-- Dead Mile. Produced by Jack Orville Rose Jr -->
 <title>Dead Mile</title>
@@ -25,7 +26,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .sign>div{border:3px solid var(--white);border-radius:12px;padding:16px 20px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script src="../shared/truelight.js" data-look='{"detail":0.2,"scale":0.5,"bump":0.5,"gloss":0.6,"ao":0.9,"radius":0.8,"reach":70,"bounce":0.4,"bloom":0.08,"clarity":0.22,"film":0.15,"calm":0.08,"sharp":0.2,"vig":0,"grain":0,"warm":0}'></script>
+<script src="../shared/truelight.js" data-look='{"start":0,"detail":0.2,"scale":0.5,"bump":0.5,"gloss":0.6,"ao":0.9,"radius":0.8,"reach":70,"bounce":0.4,"bloom":0.08,"clarity":0.22,"film":0.15,"calm":0.08,"sharp":0.2,"vig":0,"grain":0,"warm":0}'></script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/utils/BufferGeometryUtils.js":"./vendor/BufferGeometryUtils.js"}}</script>
 <!-- speed: made by speed/tune.mjs, do not edit by hand -->
 <link rel="modulepreload" href="./vendor/three.module.min.js">
@@ -266,7 +267,7 @@ const HOT=window.claude?.hot;
 const LIB=/[?&]library\b/.test(location.search)&&window.parent!==window,lib=(t,o)=>{if(LIB)try{window.parent.postMessage({type:'library:'+t,...o},location.origin)}catch{}};
 
 /* ---------- save ---------- */
-const DEF={best:0,score:0,serum:0,up:[0,0,0,0,0,0],start:0,seen:[1,...Array(57).fill(0)],own:[1,0,0,0],who:0,mis:[0,1,2],prog:{},done:0,runs:0,set:{res:'auto',shadow:'high',music:.6,sfx:.8,shake:true,mirror:true,showfps:false,rumble:true}};
+const DEF={best:0,score:0,serum:0,up:[0,0,0,0,0,0],start:0,seen:[1,...Array(57).fill(0)],own:[1,0,0,0],who:0,mis:[0,1,2],prog:{},done:0,runs:0,set:{res:'auto',shadow:'low',music:.6,sfx:.8,shake:true,mirror:true,showfps:false,rumble:true}};
 let save=structuredClone(DEF);
 {let d=null;try{d=JSON.parse(localStorage.getItem('deadmile1')||'null')}catch{}
  d=HOT?.data?.save||d;if(d){save={...save,...d,set:{...DEF.set,...(d.set||{})}};save.up=DEF.up.map((v,i)=>save.up[i]||0);save.seen=DEF.seen.map((v,i)=>save.seen[i]||v)}}
@@ -600,7 +601,7 @@ void main(){float z0=Z(v),c0=abs(co(z0));vec3 s=texture2D(t,v).rgb;float w=1.;fl
 let rtS=null,rtS2=null,rtD=null;let rtA=null,rtA2=null;const HF={type:THREE.HalfFloatType,format:THREE.RGBAFormat,minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,generateMipmaps:false};
 let rtG,rtM,rtB=[],rtR=new THREE.WebGLRenderTarget(660,200,{...HF,samples:MOBILE?0:4}),RW=0,RH=0;
 const LEV=[720,900,1080,1296,1440,1800,2160];
-const RS={lv:MOBILE?1:4,ceil:6,n:0,acc:0,good:0,bad:0,skip:2,wait:0,cool:30};
+const RS={lv:0,ceil:6,n:0,acc:0,good:0,bad:0,skip:2,wait:0,cool:30};
 function setSize(force){
  const w=innerWidth||1280,h=innerHeight||720,q=save.set.res,T=q==='auto'?LEV[RS.lv]:+q,long=T*16/9;
  let k=Math.min(long/Math.max(w,h),Math.sqrt(T*T*16/9/(w*h)));k=Math.min(k,Math.min(MAXTEX,4096)/Math.max(w,h));
@@ -1871,7 +1872,7 @@ function keyList(){return(IN==='pad'?[[gl(-1)+' or D-pad','Change lane, or turn 
 function legend(i=SCR.find(q=>$(q).classList.contains('on'))){const L=$('leg');L.classList.toggle('on',!!i);L.innerHTML=`<span>${gl(OK())} Select</span>`+(i==='menu'?(LIB?`<span>${gl(NO())} Back to library</span>`:''):`<span>${gl(NO())} ${i==='paused'?'Keep running':i==='over'?'Main menu':'Back'}</span>`)+(i==='panel'||i==='paused'?'':`<span>${gl(9)} ${i==='over'?'Run again':'Run'}</span>`)}
 function padNote(){const p=$('pst');p.hidden=padI<0;p.textContent=padI<0?'':padName+' ready';const c=$('cst');if(c)c.textContent=padErr?'Blocked by this browser here. Open the game in its own tab.':padI<0?'Not found. Press any button on it.':padName}
 function pads(){try{padErr=document.featurePolicy?.allowsFeature?.('gamepad')===false;return[...(navigator.getGamepads?.()||[])].filter(g=>g&&g.connected!==false)}catch{padErr=true;return[]}}
-function rumble(strong,weak,ms){if(IN!=='pad'||!save.set.rumble||padI<0)return;try{const g=pads().find(p=>p.index===padI),v=g?.vibrationActuator;if(v?.playEffect)v.playEffect('dual-rumble',{startDelay:0,duration:ms,strongMagnitude:strong,weakMagnitude:weak})?.catch?.(()=>{});else g?.hapticActuators?.[0]?.pulse?.(Math.max(strong,weak),ms)}catch{}}
+function rumble(strong,weak,ms){window.Rumble&&Rumble.phone(strong,ms);if(IN!=='pad'||!save.set.rumble||padI<0)return;try{const g=pads().find(p=>p.index===padI),v=g?.vibrationActuator;if(v?.playEffect)v.playEffect('dual-rumble',{startDelay:0,duration:ms,strongMagnitude:strong,weakMagnitude:weak})?.catch?.(()=>{});else g?.hapticActuators?.[0]?.pulse?.(Math.max(strong,weak),ms)}catch{}}
 function usePad(g){const fresh=g.index!==padI;padI=g.index;PT=/054c|playstation|dualshock|dualsense|^wireless controller/i.test(g.id)?'ps':/057e|nintendo|switch|joy-?con|pro controller/i.test(g.id)?'sw':'xb';padName=PT==='ps'?'PlayStation controller':PT==='sw'?'Nintendo controller':/xbox|xinput|045e/i.test(g.id)?'Xbox controller':'Controller';if(IN==='pad'){keys();legend()}else setIn('pad');padNote();return fresh}
 addEventListener('gamepaddisconnected',e=>{if(e.gamepad.index!==padI)return;padI=-1;const live=G.st==='run'||G.st==='intro';if(live)pause(true);padNote();setIn(MOBILE?'touch':'key')});
 const GP={},RT={};

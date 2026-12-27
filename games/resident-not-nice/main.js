@@ -115,7 +115,7 @@ let backendName = '';
 
 async function createRenderer() {
   const make = force => new THREE.WebGPURenderer({ canvas, antialias: true, powerPreference: 'high-performance', forceWebGL: force });
-  let r = make(params.has('webgl'));
+  let r = make(params.has('webgl') || !params.has('webgpu') && !(window.GameKit && GameKit.settings.webgpu));
   try { await r.init(); }
   catch (e) {
     console.warn('WebGPU init failed, retrying with WebGL2', e);
@@ -367,7 +367,7 @@ function saveFxPrefs() { try { localStorage.setItem(FX_KEY, JSON.stringify(Objec
 function setupFx() {
   if (params.has('nofx')) return;
   try {
-    fx = createFX({ renderer, scene, camera, low: isTouch });
+    fx = createFX({ renderer, scene, camera, low: true });
     const p = loadFxPrefs();
     for (const [k] of FX_LIST) if (p[k] === false) fx.set(k, false);
     if (p._all === false) fx.active = false;
@@ -491,7 +491,7 @@ function updateRoomBulb(dt) {
 let backlit = null;
 const moons = [];
 function buildMoonlight() {
-  const low = isTouch;                                    // lighter shadows on phones
+  const low = true;                                    // lighter shadows on phones
   const shaftTex = TX.shaftTexture();
   const frameMat = new THREE.MeshStandardMaterial({ color: 0x1c130d, roughness: 0.9 });
   const defs = [
@@ -697,7 +697,7 @@ function updatePhantoms(dt) {
 const flames = [];           // { light, base, ph, kind, ... }
 let lanternPivot = null;
 function buildFlames() {
-  const low = isTouch, dot = TX.softDotTexture();
+  const low = true, dot = TX.softDotTexture();
   // in the empty room the lantern's cage and chain are invisible but still cast the swinging lattice of shadows
   const iron = params.has('props') ? new THREE.MeshStandardMaterial({ color: 0x0b0a09, roughness: 0.6, metalness: 0.6 }) : new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false });
   const glowMat = () => new THREE.SpriteMaterial({ map: dot, color: 0xffb060, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, fog: false });
@@ -1738,7 +1738,7 @@ function activePad() {
   for (const g of list) if (g && g.connected) return g;
   return null;
 }
-function rumble(ms, strong, weak) {
+function rumble(ms, strong, weak) {window.Rumble&&Rumble.phone(strong,ms);
   const g = activePad();
   const a = g && (g.vibrationActuator || (g.hapticActuators && g.hapticActuators[0]));
   if (!a || !usingPad) return;

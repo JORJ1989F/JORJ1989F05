@@ -15,7 +15,7 @@
   window.inkRes = { get: () => mode, set: v => { if (ALL.includes(v)) { try { localStorage.setItem(KEY, v); } catch (e) {} location.reload(); } } };
   const d = Object.getOwnPropertyDescriptor(window, 'devicePixelRatio') || { get: () => 1 }, real = () => d.get.call(window) || 1;
   const short = () => Math.max(1, Math.min(innerWidth, innerHeight)), phone = matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 700;
-  let k = 1; const top = () => mode === 'auto' ? Math.min(real(), Math.sqrt((phone ? 1920 * 1080 : 3840 * 2160) / Math.max(1, innerWidth * innerHeight))) : +mode / short();
+  let k = 1; const top = () => mode === 'auto' ? Math.min(real(), Math.sqrt((1280 * 720) / Math.max(1, innerWidth * innerHeight))) : +mode / short();
   try { Object.defineProperty(window, 'devicePixelRatio', { configurable: true, get: () => Math.max(.4, top() * k) }); } catch (e) { return; }
   if (mode !== 'auto') return;
   let n = 0, t0 = 0, good = 0, hold = 0;

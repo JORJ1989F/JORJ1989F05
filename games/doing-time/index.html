@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head><script src="../shared/gamekit.js" data-game="doing-time" data-move="wasd" data-btn="Use:KeyE,Pockets:Tab"></script>
+<script src="../shared/rumble.js"></script>
 <script src="../shared/pop.js"></script>
 
-<script src="../shared/truelight.js" data-look='{"detail":0.6,"scale":0.05,"bump":0.6,"gloss":0.6,"ao":0.9,"radius":0.6,"reach":60,"bounce":0.4,"bloom":0.08,"clarity":0.22,"film":0.2,"calm":0.08,"sharp":0.2,"vig":0,"grain":0,"warm":0}'></script><script src="three.min.js"></script>
+<script src="../shared/truelight.js" data-look='{"start":0,"detail":0.6,"scale":0.05,"bump":0.6,"gloss":0.6,"ao":0.9,"radius":0.6,"reach":60,"bounce":0.4,"bloom":0.08,"clarity":0.22,"film":0.2,"calm":0.08,"sharp":0.2,"vig":0,"grain":0,"warm":0}'></script><script src="three.min.js"></script>
 <!-- Produced by Jack Orville Rose Jr -->
 <meta name="author" content="Jack Orville Rose Jr">
 <meta name="producer" content="Produced by Jack Orville Rose Jr">
@@ -563,7 +564,7 @@ const Save = {
   defaults() {
     return {
       v: 1,
-      settings: { zoom: 1, music: 0.6, sfx: 0.8, mute: false, quality: 'high', lowfx: false, reduce: false, gentle: false, contrast: false,
+      settings: { zoom: 1, music: 0.6, sfx: 0.8, mute: false, quality: 'low', lowfx: false, reduce: false, gentle: false, contrast: false,
         text: 1, colorblind: false, rumble: true, haptics: true, autoInteract: false, btnSize: 1, btnOpacity: 0.7, holdToggle: false,
         diff: 'normal', subtitles: true, shadows: true, outlines: true, fxBW: false, fxGrain: false, fxVHS: false, keys: JSON.parse(JSON.stringify(KEY_DEFAULT)) },
       unlocks: { clothes: [], skins: ['plain'], perks: [], variants: {}, lamp: false },

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="en"><head><script src="../shared/gamekit.js" data-game="hundred-nodes" data-move="arrows" data-btn="Jump:Space" data-look="bright:130,gamma:40"></script>
+<html lang="en"><head><script src="../shared/gamekit.js" data-game="hundred-nodes" data-move="arrows" data-btn="Jump:Space" data-look="bright:130,gamma:40,cap:1.1"></script>
+<script src="../shared/rumble.js" data-map='{"cp":"tick","brk":"dig","combo":"tick","oneup":"good","sel":"","bit":"tick"}'></script>
 <script src="../shared/pop.js"></script>
 <!-- Produced by Jack Orville Rose Jr --><script src="../shared/remote.js" data-dir="hundred-nodes" data-root="./" data-paths="videos/playthrough.mp4 videos/story-trailer.mp4"></script><meta charset="utf-8"><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
 <!-- speed: made by speed/tune.mjs, do not edit by hand -->
@@ -265,7 +266,7 @@ const Snd = (() => {
     skid: () => noise(.08, .05, 800, 3000), combo: () => { tone(880, .07, 'square', .08, 1); tone(1320, .09, 'square', .08, 1, .06); }, oneup: () => { [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, .1, 'square', .09, 1, i * .07)); }, warp: () => { tone(300, .3, 'sine', .15, 4); tone(900, .3, 'triangle', .1, .3, .1); }, hurt: () => { tone(200, .25, 'sawtooth', .14, .4); noise(.15, .12, 400, 2000); }, reset: () => tone(110, .5, 'sawtooth', .16, .5),
     shot: () => tone(1200, .08, 'square', .08, .4), pound: () => tone(150, .2, 'sawtooth', .16, .3), slam: () => { noise(.2, .22, 80, 900); tone(60, .25, 'sine', .3, .5); }, power: () => { [659, 880, 1175, 1568].forEach((f, i) => tone(f, .12, 'square', .09, 1, i * .05)); }, shield: () => { tone(200, .3, 'sawtooth', .12, 3); noise(.1, .12, 1500, 8000); }, bosshit: () => { noise(.3, .25, 200, 3000); tone(140, .3, 'square', .2, .4); }, bossdie: () => { for (let i = 0; i < 6; i++) { noise(.3, .2, 100, 4000, i * .12); tone(300 - i * 30, .3, 'sawtooth', .1, .5, i * .12); } }, wall: () => tone(520, .1, 'square', .1, 1.8), brk: () => noise(.2, .2, 300, 3000), key: () => noise(.025, .07, 2500, 7500), type: () => noise(.02, .05, 2500, 8000), blip: () => tone(660, .05, 'square', .08), sel: () => { tone(880, .06, 'square', .09); tone(1175, .09, 'square', .09, 1, .05); }, bel: () => tone(880, .2, 'square', .1), thump: () => tone(55, .35, 'sine', .35, .6), glitch: () => noise(.18, .16, 400, 9000),
   };
-  function play(name) { if (fx[name]) fx[name](); }
+  function play(name) {window.Rumble&&Rumble.sfx(name); if (fx[name]) fx[name](); }
   // music: arpeggio + bass on a world's scale
   function sched() {
     if (!ac || !on || mode === 'none') return; const W = WORLDS[world], sd = 60 / W.bpm / 4 * (mode === 'boss' ? .78 : 1), VW_ = ['square', 'triangle', 'sawtooth', 'square', 'sawtooth', 'triangle', 'triangle', 'square', 'sine', 'sawtooth'][W.r], PATS = [[0, 2, 4, 2, 1, 3, 4, 3, 0, 2, 4, 5, 3, 2, 1, 2], [0, 1, 2, 4, 2, 1, 0, 4, 3, 2, 1, 2, 4, 5, 4, 2], [0, 4, 2, 4, 1, 4, 3, 4, 0, 4, 2, 5, 1, 3, 2, 1], [4, 3, 2, 1, 0, 1, 2, 3, 4, 5, 4, 3, 2, 1, 0, 1]];
@@ -1400,5 +1401,5 @@ function afterBoss(wi, first) {
   requestAnimationFrame(frame); document.body.classList.add('ready');
 })();
 
-</script><script src="../shared/glowfx.js"></script><script>GlowFX.attach(document.getElementById("out"),{bloom:.34,knee:.55,haze:0,grain:.02,vig:.2,sat:1.1});</script>
+</script><script src="../shared/glowfx.js" data-look='{"start":0}'></script><script>GlowFX.attach(document.getElementById("out"),{bloom:.34,knee:.55,haze:0,grain:.02,vig:.2,sat:1.1});</script>
 </body></html>

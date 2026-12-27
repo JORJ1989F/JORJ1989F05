@@ -11,7 +11,7 @@
   }
   if (/[?&]res=full/.test(location.search)) return;
   const d = Object.getOwnPropertyDescriptor(window, 'devicePixelRatio') || { get: () => 1 }, real = () => d.get.call(window);
-  let k = 1; const top = () => Math.min(real(), Math.sqrt(1920 * 1080 / Math.max(1, innerWidth * innerHeight)));
+  let k = 1; const top = () => Math.min(real(), Math.sqrt(1280 * 720 / Math.max(1, innerWidth * innerHeight)));
   try { Object.defineProperty(window, 'devicePixelRatio', { configurable: true, get: () => Math.max(.4, top() * k) }); } catch (e) { return; }
   let n = 0, t0 = 0, good = 0, hold = 0;
   const tick = t => {

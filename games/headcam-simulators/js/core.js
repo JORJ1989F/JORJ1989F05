@@ -143,7 +143,7 @@ export function heightMap(name) { // 16-bit heights + flow mask
 }
 
 /* ---------- renderer ---------- */
-export const Q = { res: '2160', level: 2, dyn: 1, fish: 1, blur: 1 }; // level 1 performance, 2 high, 3 ultra
+export const Q = { res: 'auto', level: 1, dyn: 1, fish: 1, blur: 1 }; // level 1 performance, 2 high, 3 ultra
 export const R = { r: null, scene: null, cam: null, W: 0, H: 0, expo: 1, sat: 1.04, con: 1.05, ae: 1, tint: V(1, 1, 1), drops: 0, wet: 0, bloom: .05, shafts: .5, fish: .72, blur: .30, grain: 1, vig: .20, nearBlur: 1.7, heat: 0, under: 0, flash: V(), flashA: 0, sunVis: 1 };
 let rtMain, rtB = [], rtS, rtH = [], rtA = [], rtE, ei = 0, mExp, hi = 0, frm = 0, still = 0, quad, qcam, mDown, mUp, mFinal, mShaft, mAO, mAB, mTAA, prevVP = new THREE.Matrix4(), canvas;
 const FS = 'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}';
@@ -221,7 +221,7 @@ export function initRenderer(cv) {
 }
 const hal = (i, b) => { let f = 1, r = 0; while (i > 0) { f /= b; r += f * (i % b); i = Math.floor(i / b); } return r; };
 export function resize(force) {
-  const cw = innerWidth, ch = innerHeight, dpr = Math.min(devicePixelRatio || 1, 3); let h = Q.res === 'auto' ? Math.min(Math.max(ch * dpr, 720), I.touch ? 1080 : 1440) : +Q.res; const asp = cw / ch; h = Math.min(h, Q.cap || 4320); if (asp < 1) h = Math.min(h / Math.max(asp, .4) * .75, h * 1.6); h = Math.min(h, Math.sqrt(8.4e6 / asp), 4096 / Math.max(asp, 1)); h = Math.max(180, Math.round(h / 2) * 2);
+  const cw = innerWidth, ch = innerHeight, dpr = Math.min(devicePixelRatio || 1, 3); let h = Q.res === 'auto' ? Math.min(Math.max(ch * dpr, 720), 720) : +Q.res; const asp = cw / ch; h = Math.min(h, Q.cap || 4320); if (asp < 1) h = Math.min(h / Math.max(asp, .4) * .75, h * 1.6); h = Math.min(h, Math.sqrt(8.4e6 / asp), 4096 / Math.max(asp, 1)); h = Math.max(180, Math.round(h / 2) * 2);
   const w = Math.round(h * asp / 2) * 2, ss = clamp((Q.ss || (Q.level > 2 ? 1 : Q.level > 1 ? .667 : .5)) * Q.dyn, .3, 1), iw = Math.max(64, Math.round(w * ss / 2) * 2), ih = Math.max(64, Math.round(h * ss / 2) * 2); const o = { type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false };
   const big = force || w !== R.W || h !== R.H, small = big || iw !== R.iw || ih !== R.ih; if (!small) return; if (big) { R.W = w; R.H = h; R.r.setSize(w, h, false); [rtS, ...rtB, ...rtH].forEach(t => t?.dispose()); rtB = []; let a = w, b = h; for (let i = 0; i < 6; i++) { a = Math.max(2, a >> 1); b = Math.max(2, b >> 1); rtB.push(new THREE.WebGLRenderTarget(a, b, o)); } rtS = new THREE.WebGLRenderTarget(Math.max(2, w >> 3), Math.max(2, h >> 3), o); rtH = [0, 1].map(() => new THREE.WebGLRenderTarget(w, h, o)); R.cut = 1; if (R.cam) { R.cam.aspect = w / h; R.cam.updateProjectionMatrix(); } }
   R.iw = iw; R.ih = ih; [rtMain, ...rtA].forEach(t => { t?.depthTexture?.dispose(); t?.dispose(); }); const dt = new THREE.DepthTexture(iw, ih, THREE.UnsignedIntType); dt.minFilter = dt.magFilter = THREE.NearestFilter; rtMain = new THREE.WebGLRenderTarget(iw, ih, { ...o, depthBuffer: true, depthTexture: dt, samples: 0 }); const ao = Q.level > 1 ? .5 : .5; rtA = [0, 1].map(() => new THREE.WebGLRenderTarget(Math.max(2, Math.round(iw * ao)), Math.max(2, Math.round(ih * ao)), { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false }));

@@ -21,7 +21,7 @@ const PROMPTS = { cover: "Open the book", turn: "Turn the page",
 
 // ---------------------------------------------------------------- settings
 const DEFAULTS = { narration: true, voice: "", rate: 0.95, music: true, musicVolume: 0.45, sfx: true, hints: true,
-  autoplay: false, hold: true, quality: /swiftshader|llvmpipe/i.test((() => { try { const g = document.createElement("canvas").getContext("webgl"), e = g.getExtension("WEBGL_debug_renderer_info"); return g.getParameter(e.UNMASKED_RENDERER_WEBGL); } catch { return ""; } })()) ? "fast" : "high" };
+  autoplay: false, hold: true, quality: 1 ? 'fast' : /swiftshader|llvmpipe/i.test((() => { try { const g = document.createElement("canvas").getContext("webgl"), e = g.getExtension("WEBGL_debug_renderer_info"); return g.getParameter(e.UNMASKED_RENDERER_WEBGL); } catch { return ""; } })()) ? "fast" : "high" };
 let S = { ...DEFAULTS };
 try { S = { ...DEFAULTS, ...JSON.parse(localStorage.getItem("popfold.settings") || "{}") }; } catch { /* private mode */ }
 const save = () => { try { localStorage.setItem("popfold.settings", JSON.stringify(S)); } catch { /* ignore */ } };

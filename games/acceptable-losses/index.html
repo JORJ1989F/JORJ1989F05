@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><script src="../shared/gamekit.js" data-game="acceptable-losses" data-esc="1"></script>
+<meta charset="utf-8"><script src="../shared/gamekit.js" data-game="acceptable-losses" data-esc="1" data-look="cap:0.8"></script>
+<script src="../shared/rumble.js"></script>
 <script src="../shared/pop.js"></script><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
 <title>Acceptable Losses</title>
 <meta name="author" content="Produced by Jack Orville Rose Jr">
@@ -204,7 +205,7 @@ button{font:600 16px/1 var(--f);color:var(--ink);border:0;cursor:pointer;touch-a
 </style>
 <div id="wait" hidden><span id="waitT"></span></div>
 <div id="tip" hidden></div>
-<script src="../shared/truelight.js" data-look='{"detail":0.5,"scale":0.3,"bump":0.5,"gloss":0.6,"ao":0,"radius":0.6,"reach":60,"bounce":0.4,"bloom":0.08,"clarity":0.22,"film":0.15,"calm":0.08,"sharp":0.2,"vig":0,"grain":0,"warm":0}'></script>
+<script src="../shared/truelight.js" data-look='{"start":0,"detail":0.5,"scale":0.3,"bump":0.5,"gloss":0.6,"ao":0,"radius":0.6,"reach":60,"bounce":0.4,"bloom":0.08,"clarity":0.22,"film":0.15,"calm":0.08,"sharp":0.2,"vig":0,"grain":0,"warm":0}'></script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
 <!-- speed: made by speed/tune.mjs, do not edit by hand -->
 <link rel="modulepreload" href="./vendor/three.module.min.js">
@@ -635,7 +636,7 @@ const QUAL={low:{tex:512,sh:1024,px:.8,cap:1.25,post:0,grass:0,paint:1024,aa:0},
   high:{tex:1024,sh:4096,px:2,cap:2,post:1,grass:9000,paint:2048,aa:4},ultra:{tex:2048,sh:4096,px:9,cap:9,post:2,grass:16000,paint:4096,aa:4}};
 const store={get(k){try{return localStorage.getItem('al.'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem('al.'+k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem('al.'+k)}catch(e){}}};
 const touchy=matchMedia('(pointer:coarse)').matches;
-let quality=store.get('q'); if(!QUAL[quality]) quality=touchy?'med':'high';
+let quality=store.get('q'); if(!QUAL[quality]) quality='low';
 {const x=renderer.getContext(),e=x.getExtension('WEBGL_debug_renderer_info'),s=e?String(x.getParameter(e.UNMASKED_RENDERER_WEBGL)):'';if(!store.get('q')&&/swiftshader|llvmpipe|software|basic render/i.test(s))quality='low'}
 let Q=QUAL[quality], dyn=1;
 
@@ -2171,7 +2172,7 @@ function readPad(){let l;try{l=navigator.getGamepads?.()}catch(e){gpad.err='This
   if(g&&g.id!==gpad.id){gpad.id=g.id;gpad.kind=/054c|playstation|dualshock|dualsense|sony/i.test(g.id)?'ps':/057e|nintendo|switch|joy-con/i.test(g.id)?'nin':'xbox'}if(g)gpad.i=g.index;return g}
 const dz2=(x,y)=>{const m=hypot(x,y);if(m<.18)return[0,0];const k=min(1,(m-.18)/.8);return[x/m*k*k,y/m*k*k]};
 const hit=i=>gpad.now[i]&&!gpad.was[i], up2=i=>!gpad.now[i]&&gpad.was[i], shown=e=>e&&!e.hidden&&e.getClientRects().length>0;
-function rumble(s,ms=180){if(!gpad.rum||!gpad.on)return;try{navigator.getGamepads()[gpad.i]?.vibrationActuator?.playEffect?.('dual-rumble',{duration:ms,strongMagnitude:clamp(s),weakMagnitude:clamp(s*.7)})?.catch?.(()=>{})}catch(e){}}
+function rumble(s,ms=180){window.Rumble&&Rumble.phone(s,ms);if(!gpad.rum||!gpad.on)return;try{navigator.getGamepads()[gpad.i]?.vibrationActuator?.playEffect?.('dual-rumble',{duration:ms,strongMagnitude:clamp(s),weakMagnitude:clamp(s*.7)})?.catch?.(()=>{})}catch(e){}}
 function padOff(){if(!gpad.on)return;gpad.on=false;gpad.dock=false;focusOn(null);$('pad').hidden=true;gpad.sig='';dragBox=null;gpad.brush=0}
 addEventListener('pointermove',e=>{if(gpad.on&&(abs(e.movementX)+abs(e.movementY)>2||e.pointerType==='touch'))padOff()},true);addEventListener('pointerdown',()=>{padOff();audioOn()},true);addEventListener('keydown',()=>audioOn(),true);
 /* ---- moving a highlight between buttons ---- */

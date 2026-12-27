@@ -14,7 +14,7 @@ const touch=matchMedia('(pointer:coarse)').matches&&!matchMedia('(any-pointer:fi
 // ---------- settings
 const OPT={weather:['Overcast','Evening sun','Wet'],dir:['Forward','Reverse'],view:['Onboard','Driver','Bonnet','Chase','Far chase'],assist:['Full','Some','None'],gears:['Automatic','Manual'],look:['Clean','Film','1983 tape'],quality:['Low','Medium','High','Ultra'],codriver:['Voice + notes','Notes only'],volume:['Off','30%','60%','100%'],fps:['Hidden','Shown']};
 const NAME={weather:'Weather',dir:'Direction',view:'View',assist:'Driving help',gears:'Gears',look:'Picture',quality:'Graphics',codriver:'Co-driver',volume:'Volume',fps:'Frame rate'};
-const S={stage:0,weather:0,dir:0,view:0,assist:0,gears:0,look:1,quality:touch?1:-1,codriver:0,volume:3,fps:0,best:{}};
+const S={stage:0,weather:0,dir:0,view:0,assist:0,gears:0,look:1,quality:0,codriver:0,volume:3,fps:0,best:{}};
 try{const o=JSON.parse(localStorage.getItem('gatepost83')||'{}');for(const k in S)if(k in o)S[k]=o[k]}catch(e){}
 const save=()=>{try{localStorage.setItem('gatepost83',JSON.stringify(S))}catch(e){}};if(!(STAGES[S.stage]))S.stage=0;if(TEST)Object.assign(S,TEST);
 const Q=[{dpr:.8,msaa:0,sh:0,grass:.35,dist:.7,blur:6},{dpr:1.25,msaa:2,sh:1024,grass:.65,dist:.85,blur:8},{dpr:2,msaa:4,sh:2048,grass:1.1,dist:1,blur:12},{dpr:2,msaa:4,sh:4096,grass:1.8,dist:1.35,blur:16}];
@@ -24,7 +24,7 @@ const WX=[
  {zen:[.44,.49,.55],hor:[.70,.74,.77],cl:[.80,.84,.88],dk:[.36,.40,.45],cov:1,sun:[.2,.9,.1],sc:[.06,.06,.06],dl:[.9,.95,1],di:.45,hs:[.80,.88,1],hg:[.26,.27,.20],hi:1.25,fog:[.66,.70,.73],fd:.0022,env:.9,exp:1.02,tr:.12,wet:1,wind:1.8}];
 // ---------- renderer
 const canvas=$('c');let R;try{R=new THREE.WebGLRenderer({canvas,antialias:false,powerPreference:'high-performance',preserveDrawingBuffer:!!TEST})}catch(e){$('lmsg').textContent='This browser has no WebGL 2, which the game needs. Try a current Chrome, Edge, Safari or Firefox.';throw e}
-if(S.quality<0){let g='';try{const x=R.getContext(),e=x.getExtension('WEBGL_debug_renderer_info');g=e?x.getParameter(e.UNMASKED_RENDERER_WEBGL):''}catch(e){}S.quality=/swiftshader|llvmpipe|basic render/i.test(g)?0:/intel(?!.*arc)|mali|adreno/i.test(g)?1:2}
+if(S.quality<0){let g='';try{const x=R.getContext(),e=x.getExtension('WEBGL_debug_renderer_info');g=e?x.getParameter(e.UNMASKED_RENDERER_WEBGL):''}catch(e){}S.quality=0}
 R.toneMapping=THREE.NoToneMapping;R.outputColorSpace=THREE.LinearSRGBColorSpace;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.info.autoReset=false;
 const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(58,1,.05,3200),post=new Post(R),snd=new Sound();
 const hemi=new THREE.HemisphereLight(0xffffff,0x556644,1),sun=new THREE.DirectionalLight(0xffffff,1);scene.add(hemi,sun,sun.target);const sky=makeSky();scene.add(sky);scene.fog=new THREE.FogExp2(0xffffff,.001);

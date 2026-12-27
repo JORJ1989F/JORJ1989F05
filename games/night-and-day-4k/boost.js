@@ -16,6 +16,6 @@
   const G = HTMLCanvasElement.prototype.getContext;
   HTMLCanvasElement.prototype.getContext = function (t, a) { if (this.id === 'canvas' && /webgl/.test(t) && !flat) a = { ...a, alpha: true, premultipliedAlpha: true, antialias: false }; return G.call(this, t, a); };
   const d = Object.getOwnPropertyDescriptor(window, 'devicePixelRatio') || { get: () => 1 }, real = () => d.get.call(window) || 1; window.ND_DPR = real;
-  const phone = navigator.maxTouchPoints > 1 && Math.min(screen.width, screen.height) < 900, area = phone || flat ? 1920 * 1080 : 3840 * 2160;
+  const phone = navigator.maxTouchPoints > 1 && Math.min(screen.width, screen.height) < 900, area = 1280 * 720;
   try { Object.defineProperty(window, 'devicePixelRatio', { configurable: true, get: () => Math.max(.4, Math.min(real(), Math.sqrt(area / Math.max(1, innerWidth * innerHeight)))) }); } catch (e) {}
 })();
